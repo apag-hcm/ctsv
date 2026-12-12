@@ -32,9 +32,15 @@ export default function StudentHomePage() {
   }, []);
 
   useEffect(() => {
-    const targetDate = new Date(systemConfigs.DEADLINE_DANG_KY).getTime();
-    const timer = setInterval(() => {
-      const now = new Date().getTime();
+    const isoDeadline = systemConfigs.DEADLINE_DANG_KY.trim().replace(' ', 'T');
+    const parsedDate = new Date(isoDeadline).getTime();
+    const targetDate = Number.isNaN(parsedDate)
+      ? new Date(systemConfigs.DEADLINE_DANG_KY).getTime()
+      : parsedDate;
+
+    const updateCountdown = () => {
+      if (Number.isNaN(targetDate)) return;
+      const now = Date.now();
       const distance = targetDate - now;
 
       if (distance > 0) {
@@ -44,8 +50,13 @@ export default function StudentHomePage() {
           minutes: Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)),
           seconds: Math.floor((distance % (1000 * 60)) / 1000),
         });
+      } else {
+        setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0 });
       }
-    }, 1000);
+    };
+
+    updateCountdown();
+    const timer = setInterval(updateCountdown, 1000);
 
     return () => clearInterval(timer);
   }, [systemConfigs.DEADLINE_DANG_KY]);
@@ -149,6 +160,10 @@ export default function StudentHomePage() {
 
   const logoUrl = 'https://lh3.googleusercontent.com/d/1EhYcDVJc8jezBSiGS1jJ6XM0EXxjvFKJ';
   const totalSlots = coSoKtxList.reduce((sum, item) => sum + (Number(item.tong_so_giuong) || 0), 0) || 590;
+  const deadlineMs = new Date(systemConfigs.DEADLINE_DANG_KY.trim().replace(' ', 'T')).getTime();
+  const isPortalClosed =
+    systemConfigs.TRANG_THAI_CONG === 'CLOSED' ||
+    (systemConfigs.TRANG_THAI_CONG === 'AUTO' && !Number.isNaN(deadlineMs) && Date.now() > deadlineMs);
 
   return (
     <div className="min-h-screen bg-[#09132B] text-white flex flex-col font-sans">
@@ -256,16 +271,22 @@ export default function StudentHomePage() {
                   </div>
                 )}
 
-                <div className="pt-2 flex justify-end">
-                  <button
-                    type="submit"
-                    disabled={loading}
-                    className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-[#8B0000] to-red-800 hover:from-red-900 hover:to-red-950 text-white font-extrabold rounded-xl text-xs sm:text-sm shadow-xl hover:shadow-red-900/20 transition-all transform hover:-translate-y-0.5 disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2 tracking-wide"
-                  >
-                    <span>{loading ? 'Đang xác thực...' : 'Hoàn thiện Hồ sơ Tân Sinh viên'}</span>
-                    <span>→</span>
-                  </button>
-                </div>
+                {isPortalClosed ? (
+                  <div className="p-4 bg-red-50 border border-red-200 rounded-xl text-xs text-red-800 font-bold flex items-center gap-2">
+                    <span>🔒</span> Cổng đăng ký trực tuyến hiện đang đóng. Vui lòng liên hệ Hotline KTX ({systemConfigs.HOTLINE_KTX}) nếu cần hỗ trợ.
+                  </div>
+                ) : (
+                  <div className="pt-2 flex justify-end">
+                    <button
+                      type="submit"
+                      disabled={loading}
+                      className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-[#8B0000] to-red-800 hover:from-red-900 hover:to-red-950 text-white font-extrabold rounded-xl text-xs sm:text-sm shadow-xl hover:shadow-red-900/20 transition-all transform hover:-translate-y-0.5 disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2 tracking-wide"
+                    >
+                      <span>{loading ? 'Đang xác thực...' : 'Hoàn thiện Hồ sơ Tân Sinh viên'}</span>
+                      <span>→</span>
+                    </button>
+                  </div>
+                )}
               </form>
             </div>
           </div>
@@ -275,7 +296,7 @@ export default function StudentHomePage() {
             
             {/* ĐẾM NGƯỢC */}
             <div className="bg-[#091430] border border-blue-900/60 p-5 rounded-2xl shadow-xl space-y-3">
-              <div className="flex justify-between items-center text-xs font-bold text-amber-300">
+              <div className="flex flex-wrap justify-between items-center gap-1 text-xs font-bold text-amber-300">
                 <span>⏳ HẠN CHÓT NHẬN ĐƠN TRỰC TUYẾN</span>
                 <span className="font-mono">{systemConfigs.DEADLINE_DANG_KY}</span>
               </div>
@@ -358,7 +379,7 @@ export default function StudentHomePage() {
                   coSoKtxList.map((room) => (
                     <div
                       key={room.id_toa_nha || room.id}
-                      className="p-4 bg-gradient-to-r from-black/60 to-blue-950/40 border border-blue-900/60 rounded-2xl flex justify-between items-center shadow-md hover:border-blue-500/50 transition"
+                      className="p-4 bg-gradient-to-r from-black/60 to-blue-950/40 border border-blue-900/60 rounded-2xl flex flex-wrap justify-between items-center gap-2 shadow-md hover:border-blue-500/50 transition"
                     >
                       <div className="space-y-0.5">
                         <div className="font-extrabold text-white text-sm">{room.ten_toa_nha}</div>

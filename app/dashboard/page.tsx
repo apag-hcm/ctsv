@@ -10,6 +10,7 @@ export default function StudentDashboardPage() {
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [studentCccd, setStudentCccd] = useState<string>('');
+  const [existingKtxStatus, setExistingKtxStatus] = useState<string | null>(null);
 
   // Danh mục CSDL
   const [danhSachQuocTich, setDanhSachQuocTich] = useState<any[]>([]);
@@ -133,7 +134,7 @@ export default function StudentDashboardPage() {
         bac_uu_tien: k.bac_uu_tien || prev.bac_uu_tien,
         minh_chung_url: k.minh_chung_url || '',
 
-        dang_ky_bhyt: !!b.id || true,
+        dang_ky_bhyt: true,
         ma_the_bhyt: b.ma_the_bhyt || '',
         han_su_dung_bhyt: b.han_su_dung_bhyt || prev.han_su_dung_bhyt,
         doi_tuong_bhyt: b.doi_tuong_bhyt || prev.doi_tuong_bhyt,
@@ -144,6 +145,7 @@ export default function StudentDashboardPage() {
         dia_chi_tam_tru_vneid: b.dia_chi_tam_tru_vneid || '',
         da_kham_sk_kh228: b.da_kham_sk_kh228 || prev.da_kham_sk_kh228,
       }));
+      setExistingKtxStatus(k.trang_thai_duyet || null);
     } catch (err) {
       console.error('Lỗi khởi tạo hồ sơ:', err);
     } finally {
@@ -214,8 +216,12 @@ export default function StudentDashboardPage() {
       if (stuErr) throw stuErr;
 
       if (formData.dang_ky_ktx) {
-        const maHoSoKtx = `KTX26-${formData.cccd.slice(-6)}`;
-        await supabase
+        const maHoSoKtx = `KTX27-${formData.cccd.slice(-6)}`;
+        const nextStatus =
+          existingKtxStatus === 'DA_DUYET' || existingKtxStatus === 'TU_CHOI'
+            ? existingKtxStatus
+            : 'CHO_DUYET';
+        const { error: ktxErr } = await supabase
           .from('dang_ky_ktx')
           .upsert({
             ma_ho_so: maHoSoKtx,
@@ -223,13 +229,15 @@ export default function StudentDashboardPage() {
             khu_ktx_dang_ky: formData.khu_ktx_dang_ky,
             bac_uu_tien: formData.bac_uu_tien,
             minh_chung_url: formData.minh_chung_url,
-            trang_thai_duyet: 'CHO_DUYET',
+            trang_thai_duyet: nextStatus,
             is_deleted: false,
           }, { onConflict: 'cccd' });
+        if (ktxErr) throw ktxErr;
+        setExistingKtxStatus(nextStatus);
       }
 
       if (formData.dang_ky_bhyt) {
-        await supabase
+        const { error: bhytErr } = await supabase
           .from('dang_ky_bhyt')
           .upsert({
             cccd: formData.cccd,
@@ -246,7 +254,10 @@ export default function StudentDashboardPage() {
             dan_toc: formData.dan_toc,
             is_deleted: false,
           }, { onConflict: 'cccd' });
+        if (bhytErr) throw bhytErr;
       }
+
+      localStorage.setItem('student_data', JSON.stringify(formData));
 
       alert('🎉 Chúc mừng bạn đã hoàn thiện hồ sơ Tân sinh viên thành công!');
     } catch (err: any) {

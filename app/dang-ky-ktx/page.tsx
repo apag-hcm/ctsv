@@ -149,7 +149,8 @@ export default function DangKyKTXPage() {
   if (!student) return null;
 
   return (
-    <div className="space-y-6">
+    <div className="min-h-screen bg-gray-50 p-4 sm:p-6 lg:p-8 text-gray-900">
+      <div className="max-w-5xl mx-auto space-y-6">
       {/* GIAO DIỆN BƯỚC ĐĂNG KÝ (ẨN KHI IN) */}
       <div className="no-print">
         <div className="flex items-center justify-between mb-6">
@@ -490,7 +491,7 @@ export default function DangKyKTXPage() {
       <div
         className={`${
           step === 5 ? 'block' : 'print-only'
-        } bg-white p-8 border border-gray-300 rounded-none max-w-[210mm] mx-auto text-black mt-8 text-sm leading-relaxed`}
+        } bg-white p-4 sm:p-8 border border-gray-300 rounded-none max-w-[210mm] w-full mx-auto text-black mt-8 text-sm leading-relaxed overflow-x-auto`}
       >
         <div className="text-center font-bold">
           <p className="uppercase text-xs">
@@ -555,6 +556,7 @@ export default function DangKyKTXPage() {
             <p className="font-bold">{student.ho_ten}</p>
           </div>
         </div>
+      </div>
       </div>
     </div>
   );

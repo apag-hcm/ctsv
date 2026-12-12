@@ -119,13 +119,13 @@ export default function AdminManagementTab({
           placeholder="Tìm Tên, CCCD, MSSV, Mã HS..."
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
-          className="px-3 py-1.5 rounded-lg border border-gray-300 bg-white text-gray-800 text-xs focus:ring-2 focus:ring-[#0E1E45] focus:outline-none w-48 sm:w-56"
+          className="px-3 py-1.5 rounded-lg border border-gray-300 bg-white text-gray-800 text-xs focus:ring-2 focus:ring-[#0E1E45] focus:outline-none w-full sm:w-56"
         />
 
         <select
           value={filterNganh}
           onChange={(e) => onFilterNganhChange(e.target.value)}
-          className="px-2.5 py-1.5 rounded-lg border border-gray-300 bg-white text-gray-700 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#0E1E45]"
+          className="px-2.5 py-1.5 rounded-lg border border-gray-300 bg-white text-gray-700 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#0E1E45] w-full sm:w-auto"
         >
           <option value="ALL">-- Tất cả ngành --</option>
           {distinctNganh.map((ng) => (
@@ -138,7 +138,7 @@ export default function AdminManagementTab({
         <select
           value={filterKhuKtx}
           onChange={(e) => onFilterKhuKtxChange(e.target.value)}
-          className="px-2.5 py-1.5 rounded-lg border border-gray-300 bg-white text-gray-700 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#0E1E45]"
+          className="px-2.5 py-1.5 rounded-lg border border-gray-300 bg-white text-gray-700 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#0E1E45] w-full sm:w-auto"
         >
           <option value="ALL">-- Tất cả cơ sở KTX --</option>
           {distinctKhuKtx.map((khu) => (
@@ -151,7 +151,7 @@ export default function AdminManagementTab({
         <select
           value={filterBacUuTien}
           onChange={(e) => onFilterBacUuTienChange(e.target.value)}
-          className="px-2.5 py-1.5 rounded-lg border border-gray-300 bg-white text-gray-700 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#0E1E45]"
+          className="px-2.5 py-1.5 rounded-lg border border-gray-300 bg-white text-gray-700 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#0E1E45] w-full sm:w-auto"
         >
           <option value="ALL">-- Tất cả bậc ưu tiên --</option>
           <option value="Bậc 1">Bậc 1: Chính sách xã hội</option>
@@ -163,7 +163,7 @@ export default function AdminManagementTab({
         <select
           value={filterTrangThai}
           onChange={(e) => onFilterTrangThaiChange(e.target.value)}
-          className="px-2.5 py-1.5 rounded-lg border border-gray-300 bg-white text-gray-700 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#0E1E45]"
+          className="px-2.5 py-1.5 rounded-lg border border-gray-300 bg-white text-gray-700 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#0E1E45] w-full sm:w-auto"
         >
           <option value="ALL">-- Tất cả trạng thái --</option>
           <option value="CHO_DUYET">Chờ duyệt</option>
@@ -320,7 +320,8 @@ export default function AdminManagementTab({
           </button>
 
           {Array.from({ length: Math.min(totalPages, 5) }).map((_, idx) => {
-            const pageNum = idx + 1;
+            const startPage = Math.max(1, Math.min(currentPage - 2, totalPages - 4));
+            const pageNum = startPage + idx;
             return (
               <button
                 key={pageNum}

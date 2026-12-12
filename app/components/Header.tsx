@@ -75,12 +75,12 @@ export default function Header({
               )}
             </div>
           ) : (
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center justify-center gap-2">
               <Link
-                href="/tra-cuu"
+                href="/dashboard"
                 className="px-3.5 py-1.5 bg-blue-50 text-blue-800 border border-blue-200 hover:bg-blue-100 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm"
               >
-                <span>🔍</span> Tra cứu & In đơn
+                <span>🔍</span> Hồ sơ &amp; In đơn
               </Link>
               <Link
                 href="/admin"

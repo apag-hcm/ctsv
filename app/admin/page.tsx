@@ -346,9 +346,10 @@ export default function APAGAdminKTXPortal() {
     const nextStatus = systemConfigs.TRANG_THAI_CONG === 'OPEN' ? 'CLOSED' : 'OPEN';
     try {
       setActionLoading(true);
-      await supabase
+      const { error } = await supabase
         .from('system_settings')
         .upsert({ key_name: 'TRANG_THAI_CONG', value_data: nextStatus }, { onConflict: 'key_name' });
+      if (error) throw error;
       setSystemConfigs((prev) => ({ ...prev, TRANG_THAI_CONG: nextStatus }));
       alert(`Đã đổi trạng thái Cổng sang: ${nextStatus}`);
     } catch (err: any) {
@@ -383,6 +384,10 @@ export default function APAGAdminKTXPortal() {
   const handleExecuteExportExcel = () => {
     if (selectedExportKeys.length === 0) {
       alert('Vui lòng chọn ít nhất 1 trường thông tin để xuất!');
+      return;
+    }
+    if (filteredRegs.length === 0) {
+      alert('Không có dữ liệu nào khớp bộ lọc hiện tại để xuất!');
       return;
     }
 
@@ -436,19 +441,38 @@ export default function APAGAdminKTXPortal() {
       setShowImportModal(false);
 
       if (isCleanYearReset) {
-        await supabase.from('dang_ky_bhyt').delete().neq('id', '00000000-0000-0000-0000-000000000000');
-        await supabase.from('dang_ky_ktx').delete().neq('ma_ho_so', 'KEY_NEVER_MATCH');
-        await supabase.from('sinh_vien').delete().neq('cccd', 'KEY_NEVER_MATCH');
+        const { error: delBhytErr } = await supabase
+          .from('dang_ky_bhyt')
+          .delete()
+          .neq('id', '00000000-0000-0000-0000-000000000000');
+        if (delBhytErr) throw delBhytErr;
+        const { error: delKtxErr } = await supabase
+          .from('dang_ky_ktx')
+          .delete()
+          .neq('ma_ho_so', 'KEY_NEVER_MATCH');
+        if (delKtxErr) throw delKtxErr;
+        const { error: delSvErr } = await supabase
+          .from('sinh_vien')
+          .delete()
+          .neq('cccd', 'KEY_NEVER_MATCH');
+        if (delSvErr) throw delSvErr;
       }
 
       const rows = await parseExcelFile(selectedImportFile);
-      const formattedStudents: any[] = [];
-      const formattedRegs: any[] = [];
+      if (!rows || rows.length === 0) {
+        throw new Error('Tệp Excel không có dữ liệu.');
+      }
 
-      rows.forEach((r: any, idx: number) => {
+      const studentMap = new Map<string, any>();
+      const regMap = new Map<string, any>();
+      let skippedCount = 0;
+
+      rows.forEach((r: any) => {
         let rawCccd = String(
           r['Số ĐDCN'] ?? r['So DDCN'] ?? r['CCCD'] ?? r['cccd'] ?? r['Số CCCD'] ?? ''
-        ).trim();
+        )
+          .replace(/\D/g, '')
+          .trim();
         if (rawCccd && rawCccd.length > 0 && rawCccd.length < 12) {
           rawCccd = rawCccd.padStart(12, '0');
         }
@@ -460,7 +484,7 @@ export default function APAGAdminKTXPortal() {
         const diem = Number(r['Điểm trúng tuyển']) || 24.5;
 
         if (rawCccd.length === 12 && hoTen.length > 0) {
-          formattedStudents.push({
+          studentMap.set(rawCccd, {
             cccd: rawCccd,
             ma_sv: maSv || null,
             ho_ten: hoTen,
@@ -471,8 +495,8 @@ export default function APAGAdminKTXPortal() {
             is_deleted: false,
           });
 
-          formattedRegs.push({
-            ma_ho_so: `KTX26-${String(idx + 1).padStart(4, '0')}`,
+          regMap.set(rawCccd, {
+            ma_ho_so: `KTX27-${rawCccd.slice(-6)}`,
             cccd: rawCccd,
             khu_ktx_dang_ky: 'KTX 3 tầng (Số 10 đường 3/2)',
             bac_uu_tien: 'Bậc 4: Sinh viên tự túc kinh phí',
@@ -480,18 +504,31 @@ export default function APAGAdminKTXPortal() {
             trang_thai_duyet: 'CHO_DUYET',
             is_deleted: false,
           });
+        } else {
+          skippedCount += 1;
         }
       });
 
+      const formattedStudents = Array.from(studentMap.values());
+      const formattedRegs = Array.from(regMap.values());
+
       for (let i = 0; i < formattedStudents.length; i += 200) {
-        await supabase.from('sinh_vien').upsert(formattedStudents.slice(i, i + 200), { onConflict: 'cccd' });
-        await supabase.from('dang_ky_ktx').upsert(formattedRegs.slice(i, i + 200), { onConflict: 'ma_ho_so' });
+        const { error: stuErr } = await supabase
+          .from('sinh_vien')
+          .upsert(formattedStudents.slice(i, i + 200), { onConflict: 'cccd' });
+        if (stuErr) throw stuErr;
+
+        const { error: ktxErr } = await supabase
+          .from('dang_ky_ktx')
+          .upsert(formattedRegs.slice(i, i + 200), { onConflict: 'cccd' });
+        if (ktxErr) throw ktxErr;
       }
 
+      const skipNote = skippedCount > 0 ? `\n(Đã bỏ qua ${skippedCount} dòng thiếu/sai CCCD 12 số)` : '';
       alert(
-        isCleanYearReset
+        (isCleanYearReset
           ? `🎉 ĐÃ LÀM SẠCH VÀ NẠP MỚI THÀNH CÔNG ${formattedStudents.length} SINH VIÊN CHO NĂM HỌC MỚI!`
-          : `🎉 ĐÃ NẠP BỔ SUNG THÀNH CÔNG ${formattedStudents.length} SINH VIÊN!`
+          : `🎉 ĐÃ NẠP BỔ SUNG THÀNH CÔNG ${formattedStudents.length} SINH VIÊN!`) + skipNote
       );
       loadAllData();
     } catch (err: any) {
@@ -525,13 +562,16 @@ export default function APAGAdminKTXPortal() {
         throw new Error('Dữ liệu cơ sở y tế trong sheet KCB rỗng.');
       }
 
-      const cleanData = rawData
-        .map((row) => ({
-          ma_tinh: String(row['MaTinh'] || row['ma_tinh'] || '').trim(),
-          ma_benh_vien: String(row['MaBenhVien'] || row['ma_benh_vien'] || '').trim(),
-          ten_benh_vien: String(row['TenBenhVien'] || row['ten_benh_vien'] || '').trim(),
-        }))
-        .filter((item) => item.ma_benh_vien && item.ten_benh_vien);
+      const cleanMap = new Map<string, { ma_tinh: string; ma_benh_vien: string; ten_benh_vien: string }>();
+      rawData.forEach((row) => {
+        const ma_tinh = String(row['MaTinh'] || row['ma_tinh'] || '').trim();
+        const ma_benh_vien = String(row['MaBenhVien'] || row['ma_benh_vien'] || '').trim();
+        const ten_benh_vien = String(row['TenBenhVien'] || row['ten_benh_vien'] || '').trim();
+        if (ma_benh_vien && ten_benh_vien) {
+          cleanMap.set(ma_benh_vien, { ma_tinh, ma_benh_vien, ten_benh_vien });
+        }
+      });
+      const cleanData = Array.from(cleanMap.values());
 
       const totalRows = cleanData.length;
       const batchSize = 500;
@@ -565,47 +605,57 @@ export default function APAGAdminKTXPortal() {
 
   const handleSaveLich = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (editItem) {
-      await supabase.from('lich_nhap_hoc').update(formLich).eq('id', editItem.id);
-    } else {
-      await supabase.from('lich_nhap_hoc').insert([formLich]);
+    try {
+      const { error } = editItem
+        ? await supabase.from('lich_nhap_hoc').update(formLich).eq('id', editItem.id)
+        : await supabase.from('lich_nhap_hoc').insert([formLich]);
+      if (error) throw error;
+      setModalType(null);
+      setEditItem(null);
+      loadAllData();
+    } catch (err: any) {
+      alert('Lỗi lưu lịch nhập học: ' + err.message);
     }
-    setModalType(null);
-    setEditItem(null);
-    loadAllData();
   };
 
   const handleDeleteLich = async (id: string) => {
     if (confirm('Xác nhận xóa ngày nhập học này?')) {
-      await supabase.from('lich_nhap_hoc').delete().eq('id', id);
+      const { error } = await supabase.from('lich_nhap_hoc').delete().eq('id', id);
+      if (error) return alert('Lỗi: ' + error.message);
       loadAllData();
     }
   };
 
   const handleSaveCoSo = async (e: React.FormEvent) => {
     e.preventDefault();
-    await supabase.from('co_so_ktx').insert([{ ...formCoSo, so_giuong_trong: formCoSo.tong_so_giuong }]);
+    const { error } = await supabase
+      .from('co_so_ktx')
+      .insert([{ ...formCoSo, so_giuong_trong: formCoSo.tong_so_giuong }]);
+    if (error) return alert('Lỗi thêm cơ sở: ' + error.message);
     setModalType(null);
     loadAllData();
   };
 
   const handleDeleteCoSo = async (id: string) => {
     if (confirm('Xác nhận xóa cơ sở KTX này?')) {
-      await supabase.from('co_so_ktx').delete().eq('id_toa_nha', id);
+      const { error } = await supabase.from('co_so_ktx').delete().eq('id_toa_nha', id);
+      if (error) return alert('Lỗi: ' + error.message);
       loadAllData();
     }
   };
 
   const handleSaveBac = async (e: React.FormEvent) => {
     e.preventDefault();
-    await supabase.from('danh_muc_bac_uu_tien').insert([formBac]);
+    const { error } = await supabase.from('danh_muc_bac_uu_tien').insert([formBac]);
+    if (error) return alert('Lỗi thêm bậc ưu tiên: ' + error.message);
     setModalType(null);
     loadAllData();
   };
 
   const handleDeleteBac = async (id: string) => {
     if (confirm('Xác nhận xóa bậc ưu tiên này?')) {
-      await supabase.from('danh_muc_bac_uu_tien').delete().eq('id', id);
+      const { error } = await supabase.from('danh_muc_bac_uu_tien').delete().eq('id', id);
+      if (error) return alert('Lỗi: ' + error.message);
       loadAllData();
     }
   };
@@ -827,7 +877,7 @@ export default function APAGAdminKTXPortal() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0E1E45] p-3 sm:p-6 lg:p-8 text-gray-900 -m-4 sm:-m-6 lg:-m-8 font-sans">
+    <div className="min-h-screen bg-[#0E1E45] p-3 sm:p-6 lg:p-8 text-gray-900 font-sans">
       <div className="max-w-[1400px] mx-auto bg-white rounded-2xl shadow-2xl overflow-hidden border border-gray-200">
         <AdminHeader
           mainTab={mainTab}
