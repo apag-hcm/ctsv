@@ -38,9 +38,13 @@ interface AdminModalsProps {
   onChangeFormBac: (val: { ten_bac: string; mo_ta_tieu_chi: string }) => void;
   onSaveBac: (e: React.FormEvent) => void;
 
-  formAdminUser: { ho_ten: string; email: string; role_khoa: string };
-  onChangeFormAdminUser: (val: { ho_ten: string; email: string; role_khoa: string }) => void;
+  formAdminUser: { ho_ten: string; email: string; role_khoa: string; pin_code: string };
+  onChangeFormAdminUser: (val: { ho_ten: string; email: string; role_khoa: string; pin_code: string }) => void;
   onSaveAdminUser: (e: React.FormEvent) => void;
+
+  formAdminPin: { admin_id: string; ho_ten: string; email: string; pin_code: string };
+  onChangeFormAdminPin: (val: { admin_id: string; ho_ten: string; email: string; pin_code: string }) => void;
+  onSaveAdminPin: (e: React.FormEvent) => void;
 }
 
 export default function AdminModals({
@@ -74,6 +78,9 @@ export default function AdminModals({
   formAdminUser,
   onChangeFormAdminUser,
   onSaveAdminUser,
+  formAdminPin,
+  onChangeFormAdminPin,
+  onSaveAdminPin,
 }: AdminModalsProps) {
   return (
     <>
@@ -463,13 +470,75 @@ export default function AdminModals({
                   </select>
                 </div>
 
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                    Mã PIN bảo mật (tùy chọn, 4–8 số):
+                  </label>
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={8}
+                    placeholder="VD: 123456"
+                    value={formAdminUser.pin_code}
+                    onChange={(e) =>
+                      onChangeFormAdminUser({ ...formAdminUser, pin_code: e.target.value.replace(/\D/g, '') })
+                    }
+                    className="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-lg text-xs font-mono"
+                  />
+                </div>
+
                 <div className="pt-2">
                   <button
                     type="submit"
                     disabled={actionLoading}
-                    className="w-full py-2.5 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-lg text-xs shadow transition disabled:opacity-50 cursor-pointer"
+                    className="w-full py-2.5 bg-[#8B0000] hover:bg-[#700000] text-white font-bold rounded-lg text-xs shadow transition disabled:opacity-50 cursor-pointer"
                   >
                     {actionLoading ? 'Đang lưu...' : 'Thêm Quản Trị Viên'}
+                  </button>
+                </div>
+              </form>
+            )}
+
+            {modalType === 'ADMIN_PIN' && (
+              <form onSubmit={onSaveAdminPin} className="space-y-4">
+                <div className="flex items-center gap-2">
+                  <span className="text-xl">🔑</span>
+                  <h3 className="font-bold text-base text-[#0E1E45] dark:text-white">
+                    Cập Nhật Mã PIN Cán Bộ
+                  </h3>
+                </div>
+
+                <div className="p-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs space-y-0.5">
+                  <div className="font-bold text-slate-900 dark:text-white">{formAdminPin.ho_ten}</div>
+                  <div className="font-mono text-slate-500 dark:text-slate-400">{formAdminPin.email}</div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                    Mã PIN mới (4–8 chữ số) (*):
+                  </label>
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    minLength={4}
+                    maxLength={8}
+                    required
+                    placeholder="Nhập 4–8 chữ số..."
+                    value={formAdminPin.pin_code}
+                    onChange={(e) =>
+                      onChangeFormAdminPin({ ...formAdminPin, pin_code: e.target.value.replace(/\D/g, '') })
+                    }
+                    className="w-full px-3 py-2.5 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-lg text-sm font-mono tracking-widest"
+                  />
+                </div>
+
+                <div className="pt-1">
+                  <button
+                    type="submit"
+                    disabled={actionLoading}
+                    className="w-full py-2.5 bg-[#0E1E45] hover:bg-blue-950 text-white font-bold rounded-lg text-xs shadow transition disabled:opacity-50 cursor-pointer"
+                  >
+                    {actionLoading ? 'Đang lưu...' : 'Lưu Mã PIN'}
                   </button>
                 </div>
               </form>

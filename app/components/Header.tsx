@@ -24,7 +24,7 @@ export default function Header({
   const logoUrl = 'https://lh3.googleusercontent.com/d/1EhYcDVJc8jezBSiGS1jJ6XM0EXxjvFKJ';
 
   return (
-    <header className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 py-3 px-4 sm:px-6 web-ui-only sticky top-0 z-40 transition-colors">
+    <header className="bg-white dark:bg-slate-900 border-t-2 border-t-[#8B0000] border-b border-slate-200 dark:border-slate-800 py-2.5 sm:py-3 px-4 sm:px-6 web-ui-only sticky top-0 z-40 transition-colors">
       <div className="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3">
         <Link href="/" className="flex items-center gap-3 w-full sm:w-auto">
           <img
@@ -79,7 +79,7 @@ export default function Header({
           ) : (
             <Link
               href="/admin"
-              className="px-3.5 py-1.5 bg-[#0E1E45] dark:bg-blue-600 hover:bg-blue-900 dark:hover:bg-blue-700 text-white rounded-lg text-xs font-semibold transition flex items-center gap-1.5"
+              className="px-3.5 py-2 sm:py-1.5 bg-[#8B0000] hover:bg-[#700000] text-white rounded-lg text-xs font-semibold transition flex items-center gap-1.5"
             >
               <span>🛡️</span> Cổng Quản trị
             </Link>

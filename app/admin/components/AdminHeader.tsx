@@ -48,9 +48,9 @@ export default function AdminHeader({
         <div className="flex flex-wrap items-center gap-1.5 w-full md:w-auto">
           <button
             onClick={() => setMainTab('quanly')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
+            className={`px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
               mainTab === 'quanly'
-                ? 'bg-[#0E1E45] dark:bg-blue-600 text-white shadow-sm'
+                ? 'bg-[#8B0000] text-white shadow-sm'
                 : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
             }`}
           >
@@ -61,9 +61,9 @@ export default function AdminHeader({
             <>
               <button
                 onClick={() => setMainTab('caidat')}
-                className={`px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1 ${
+                className={`px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1 ${
                   mainTab === 'caidat'
-                    ? 'bg-[#0E1E45] dark:bg-blue-600 text-white shadow-sm'
+                    ? 'bg-[#0E1E45] text-white shadow-sm'
                     : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                 }`}
               >
@@ -71,7 +71,7 @@ export default function AdminHeader({
               </button>
               <button
                 onClick={() => setMainTab('phanquyen')}
-                className={`px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1 ${
+                className={`px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1 ${
                   mainTab === 'phanquyen'
                     ? 'bg-amber-600 text-white shadow-sm'
                     : 'text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-900/50 border border-amber-200 dark:border-amber-800'
@@ -140,7 +140,7 @@ export default function AdminHeader({
           {canUploadKcb && (
             <button
               onClick={onExportVbhxh}
-              className="px-3.5 py-1.5 bg-teal-700 hover:bg-teal-800 text-white rounded-lg text-xs font-bold transition flex items-center gap-1.5 shadow-sm cursor-pointer"
+              className="px-3.5 py-2 sm:py-1.5 bg-[#8B0000] hover:bg-[#700000] text-white rounded-lg text-xs font-bold transition flex items-center gap-1.5 shadow-sm cursor-pointer"
             >
               <span>🏥 Xuất Excel vBHXH</span>
             </button>
@@ -148,7 +148,7 @@ export default function AdminHeader({
 
           <button
             onClick={onOpenExportModal}
-            className="px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold transition flex items-center gap-1.5 shadow-sm cursor-pointer"
+            className="px-3.5 py-2 sm:py-1.5 bg-[#0E1E45] hover:bg-blue-950 text-white rounded-lg text-xs font-bold transition flex items-center gap-1.5 shadow-sm cursor-pointer"
           >
             <span>📊 Xuất Excel Tùy Chọn</span>
           </button>

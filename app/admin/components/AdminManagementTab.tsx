@@ -183,8 +183,8 @@ export default function AdminManagementTab({
             Đang đồng bộ dữ liệu xét duyệt từ máy chủ Supabase...
           </div>
         ) : (
-          <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold uppercase text-[10px] tracking-wider">
+          <table className="w-full text-left text-xs min-w-[760px]">
+            <thead className="bg-[#0E1E45] text-white font-bold uppercase text-[10px] tracking-wider">
               <tr>
                 <th className="p-3.5 pl-4">MÃ HS</th>
                 <th className="p-3.5">HỌ TÊN / MSSV</th>

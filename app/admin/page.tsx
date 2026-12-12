@@ -20,7 +20,7 @@ import AdminSettingsTab from './components/AdminSettingsTab';
 import AdminPermissionsTab from './components/AdminPermissionsTab';
 import AdminModals from './components/AdminModals';
 
-const ADMIN_PROFILE_COLUMNS = 'admin_id, email, ho_ten, role_khoa, is_active, is_deleted, created_at';
+const ADMIN_PROFILE_COLUMNS = 'admin_id, email, ho_ten, role_khoa, pin_code, is_active, is_deleted, created_at';
 
 async function fetchAllPaginated(table: string, orderBy?: string): Promise<any[]> {
   let results: any[] = [];
@@ -110,6 +110,13 @@ export default function APAGAdminKTXPortal() {
     ho_ten: '',
     email: '',
     role_khoa: 'QUAN_LY_KTX',
+    pin_code: '',
+  });
+  const [formAdminPin, setFormAdminPin] = useState({
+    admin_id: '',
+    ho_ten: '',
+    email: '',
+    pin_code: '',
   });
 
   // Bộ lọc
@@ -792,6 +799,12 @@ export default function APAGAdminKTXPortal() {
 
   const handleSaveAdminUser = async (e: React.FormEvent) => {
     e.preventDefault();
+    const pinClean = formAdminUser.pin_code.trim();
+    if (pinClean && !/^\d{4,8}$/.test(pinClean)) {
+      alert('Mã PIN phải gồm 4 đến 8 chữ số!');
+      return;
+    }
+
     try {
       setActionLoading(true);
       const emailClean = formAdminUser.email.trim().toLowerCase();
@@ -800,6 +813,7 @@ export default function APAGAdminKTXPortal() {
           email: emailClean,
           ho_ten: formAdminUser.ho_ten.trim(),
           role_khoa: formAdminUser.role_khoa,
+          pin_code: pinClean || null,
           is_active: true,
           is_deleted: false,
         },
@@ -810,10 +824,50 @@ export default function APAGAdminKTXPortal() {
         '🎉 Đã thêm phân quyền quản trị viên! Hãy đảm bảo email này đã được tạo trong Supabase Dashboard → Authentication → Users.'
       );
       setModalType(null);
-      setFormAdminUser({ ho_ten: '', email: '', role_khoa: 'QUAN_LY_KTX' });
+      setFormAdminUser({ ho_ten: '', email: '', role_khoa: 'QUAN_LY_KTX', pin_code: '' });
       loadAllData();
     } catch (err: any) {
       alert('Lỗi thêm quản trị viên: ' + err.message);
+    } finally {
+      setActionLoading(false);
+    }
+  };
+
+  const handleSaveAdminPin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const pinClean = formAdminPin.pin_code.trim();
+    if (!/^\d{4,8}$/.test(pinClean)) {
+      alert('Mã PIN phải gồm 4 đến 8 chữ số!');
+      return;
+    }
+    try {
+      setActionLoading(true);
+      const { error } = await supabase
+        .from('admin_users')
+        .update({ pin_code: pinClean })
+        .eq('admin_id', formAdminPin.admin_id);
+      if (error) throw error;
+      setModalType(null);
+      loadAllData();
+    } catch (err: any) {
+      alert('Lỗi cập nhật mã PIN: ' + err.message);
+    } finally {
+      setActionLoading(false);
+    }
+  };
+
+  const handleDeleteAdminPin = async (adminId: string, email: string) => {
+    if (!confirm(`Xác nhận xóa mã PIN của tài khoản ${email}?`)) return;
+    try {
+      setActionLoading(true);
+      const { error } = await supabase
+        .from('admin_users')
+        .update({ pin_code: null })
+        .eq('admin_id', adminId);
+      if (error) throw error;
+      loadAllData();
+    } catch (err: any) {
+      alert('Lỗi xóa mã PIN: ' + err.message);
     } finally {
       setActionLoading(false);
     }
@@ -1063,12 +1117,22 @@ export default function APAGAdminKTXPortal() {
             currentAdmin={currentAdmin}
             adminUsersList={adminUsersList}
             onOpenAddAdminModal={() => {
-              setFormAdminUser({ ho_ten: '', email: '', role_khoa: 'QUAN_LY_KTX' });
+              setFormAdminUser({ ho_ten: '', email: '', role_khoa: 'QUAN_LY_KTX', pin_code: '' });
               setModalType('ADMIN_USER');
             }}
             onUpdateAdminRole={handleUpdateAdminRole}
             onToggleAdminStatus={handleToggleAdminStatus}
             onDeleteAdminUser={handleDeleteAdminUser}
+            onOpenPinModal={(user) => {
+              setFormAdminPin({
+                admin_id: user.admin_id,
+                ho_ten: user.ho_ten,
+                email: user.email,
+                pin_code: user.pin_code || '',
+              });
+              setModalType('ADMIN_PIN');
+            }}
+            onDeleteAdminPin={handleDeleteAdminPin}
           />
         ) : null}
       </div>
@@ -1110,6 +1174,9 @@ export default function APAGAdminKTXPortal() {
         formAdminUser={formAdminUser}
         onChangeFormAdminUser={setFormAdminUser}
         onSaveAdminUser={handleSaveAdminUser}
+        formAdminPin={formAdminPin}
+        onChangeFormAdminPin={setFormAdminPin}
+        onSaveAdminPin={handleSaveAdminPin}
       />
     </div>
   );

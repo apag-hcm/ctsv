@@ -9,6 +9,7 @@ export interface AdminUser {
   email: string;
   ho_ten: string;
   role_khoa: AdminRole | string;
+  pin_code?: string | null;
   is_active: boolean;
   is_deleted?: boolean;
   created_at?: string;
@@ -24,6 +25,7 @@ export type ModalType =
   | 'HAN_BHYT'
   | 'DT_BHYT'
   | 'ADMIN_USER'
+  | 'ADMIN_PIN'
   | null;
 
 export interface SystemConfigs {
