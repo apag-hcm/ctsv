@@ -218,7 +218,7 @@ export default function APAGAdminKTXPortal() {
         supabase
           .from('admin_users')
           .select(ADMIN_PROFILE_COLUMNS)
-          .eq('is_deleted', false)
+          .not('is_deleted', 'is', true)
           .order('created_at', { ascending: true }),
         supabase.from('system_settings').select('*').eq('is_deleted', false),
       ]);
@@ -258,8 +258,8 @@ export default function APAGAdminKTXPortal() {
       const { data: adminUser, error } = await supabase
         .from('admin_users')
         .select(ADMIN_PROFILE_COLUMNS)
-        .eq('email', email.trim().toLowerCase())
-        .eq('is_deleted', false)
+        .ilike('email', email.trim())
+        .not('is_deleted', 'is', true)
         .maybeSingle();
 
       if (error) throw error;
