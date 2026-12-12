@@ -20,6 +20,7 @@ interface AdminHeaderProps {
   onFileSelect: (e: React.ChangeEvent<HTMLInputElement>) => void;
   onKcbFileUpload: (e: React.ChangeEvent<HTMLInputElement>) => void;
   onOpenExportModal: () => void;
+  onExportVbhxh: () => void;
   onLogout: () => void;
 }
 
@@ -38,6 +39,7 @@ export default function AdminHeader({
   onFileSelect,
   onKcbFileUpload,
   onOpenExportModal,
+  onExportVbhxh,
   onLogout,
 }: AdminHeaderProps) {
   return (
@@ -133,6 +135,15 @@ export default function AdminHeader({
                 className="hidden"
               />
             </label>
+          )}
+
+          {canUploadKcb && (
+            <button
+              onClick={onExportVbhxh}
+              className="px-3.5 py-1.5 bg-teal-700 hover:bg-teal-800 text-white rounded-lg text-xs font-bold transition flex items-center gap-1.5 shadow-sm cursor-pointer"
+            >
+              <span>🏥 Xuất Excel vBHXH</span>
+            </button>
           )}
 
           <button

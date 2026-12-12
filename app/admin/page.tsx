@@ -4,6 +4,7 @@ import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react'
 import * as XLSX from 'xlsx';
 import { supabase } from '@/utils/supabase/client';
 import { parseExcelFile, exportToExcel } from '@/utils/excelMapper';
+import { exportToVbhxhExcel, VbhxhStudentRecord } from '@/utils/vbhxhExporter';
 import {
   AdminUser,
   EXPORT_COLUMNS_CONFIG,
@@ -63,6 +64,7 @@ export default function APAGAdminKTXPortal() {
 
   // Dữ liệu xét duyệt & Quản lý
   const [dormRegs, setDormRegs] = useState<any[]>([]);
+  const [vbhxhRecords, setVbhxhRecords] = useState<VbhxhStudentRecord[]>([]);
   const [coSoKtxList, setCoSoKtxList] = useState<any[]>([]);
   const [lichNhapHocList, setLichNhapHocList] = useState<any[]>([]);
   const [bacUuTienList, setBacUuTienList] = useState<any[]>([]);
@@ -175,6 +177,29 @@ export default function APAGAdminKTXPortal() {
       });
 
       setDormRegs(mergedList);
+
+      const vbhxhList: VbhxhStudentRecord[] = allStudents.map((student) => {
+        const bhyt = bhytMap[student.cccd] || {};
+        return {
+          cccd: student.cccd,
+          ma_sv: student.ma_sv || '',
+          ho_ten: student.ho_ten || '',
+          gioi_tinh: student.gioi_tinh || 'Nam',
+          ngay_sinh: student.ngay_sinh ? student.ngay_sinh.split('T')[0] : '',
+          ngay_cap_cccd: student.ngay_cap_cccd ? student.ngay_cap_cccd.split('T')[0] : '',
+          noi_cap_cccd: student.noi_cap_cccd || '',
+          sdt_ca_nhan: student.sdt_ca_nhan || '',
+          email_sv: student.email_sv || '',
+          ho_khau_thuong_tru: student.ho_khau_thuong_tru || '',
+          dia_chi_tam_tru_vneid: bhyt.dia_chi_tam_tru_vneid || '',
+          ma_the_bhyt: bhyt.ma_the_bhyt || bhyt.ma_so_bhxh || '',
+          tinh_kcb: bhyt.tinh_kcb || '79',
+          benh_vien_kcb: bhyt.benh_vien_kcb || '',
+          quoc_tich: student.quoc_tich || bhyt.quoc_tich || 'Việt Nam',
+          dan_toc: student.dan_toc || bhyt.dan_toc || 'Kinh',
+        };
+      });
+      setVbhxhRecords(vbhxhList);
 
       const [lichRes, coSoRes, bacRes, nganhRes, hanRes, dtRes, adminRes, settingRes] = await Promise.all([
         supabase.from('lich_nhap_hoc').select('*').order('thu_tu', { ascending: true }),
@@ -416,6 +441,15 @@ export default function APAGAdminKTXPortal() {
     const nowStr = new Date().toISOString().slice(0, 10);
     exportToExcel(exportRows, `Danh_Sach_KTX_APAG_${nowStr}`);
     setShowExportModal(false);
+  };
+
+  const handleExportVbhxh = () => {
+    if (vbhxhRecords.length === 0) {
+      alert('Chưa có dữ liệu sinh viên để xuất file vBHXH!');
+      return;
+    }
+    const nowStr = new Date().toISOString().slice(0, 10);
+    exportToVbhxhExcel(vbhxhRecords, `Ho_So_vBHXH_APAG_${nowStr}`);
   };
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -902,6 +936,7 @@ export default function APAGAdminKTXPortal() {
           onFileSelect={handleFileSelect}
           onKcbFileUpload={handleKcbFileUpload}
           onOpenExportModal={() => setShowExportModal(true)}
+          onExportVbhxh={handleExportVbhxh}
           onLogout={handleLogout}
         />
 
