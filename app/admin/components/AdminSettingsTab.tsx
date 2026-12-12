@@ -76,11 +76,11 @@ function GenericOptionSection({
           </thead>
           <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
             {items.map((item, idx) => (
-              <tr key={item.id} className="hover:bg-gray-50/80">
-                <td className="p-3 text-center font-mono font-bold text-gray-500">
+              <tr key={item.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/60">
+                <td className="p-3 text-center font-mono font-bold text-slate-500 dark:text-slate-400">
                   {item.thu_tu || idx + 1}
                 </td>
-                <td className="p-3 font-semibold text-gray-900">{item[labelKey]}</td>
+                <td className="p-3 font-semibold text-slate-900 dark:text-slate-100">{item[labelKey]}</td>
                 <td className="p-3 text-right space-x-2">
                   <button
                     onClick={() => onOpenModal(modalType, item, item.thu_tu || idx + 1)}
@@ -192,9 +192,9 @@ export default function AdminSettingsTab({
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {lichNhapHocList.map((item) => (
-                <tr key={item.id} className="hover:bg-gray-50/80">
-                  <td className="p-3.5 font-bold text-amber-700">{item.tieu_de_ngay}</td>
-                  <td className="p-3.5 text-gray-700">{item.danh_sach_nganh}</td>
+                <tr key={item.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/60">
+                  <td className="p-3.5 font-bold text-amber-700 dark:text-amber-400">{item.tieu_de_ngay}</td>
+                  <td className="p-3.5 text-slate-700 dark:text-slate-300">{item.danh_sach_nganh}</td>
                   <td className="p-3.5 text-right space-x-2">
                     <button
                       onClick={() => onOpenLichModal(item)}
@@ -241,10 +241,10 @@ export default function AdminSettingsTab({
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {coSoKtxList.map((item) => (
-                <tr key={item.id_toa_nha} className="hover:bg-gray-50/80">
+                <tr key={item.id_toa_nha} className="hover:bg-slate-50 dark:hover:bg-slate-800/60">
                   <td className="p-3.5 font-bold text-slate-900 dark:text-white">{item.ten_toa_nha}</td>
-                  <td className="p-3.5 font-bold text-amber-700">{item.loai_phong}</td>
-                  <td className="p-3.5 font-bold text-blue-900">{item.tong_so_giuong} chỗ</td>
+                  <td className="p-3.5 font-bold text-amber-700 dark:text-amber-400">{item.loai_phong}</td>
+                  <td className="p-3.5 font-bold text-blue-900 dark:text-blue-400">{item.tong_so_giuong} chỗ</td>
                   <td className="p-3.5 text-right">
                     <button
                       onClick={() => onDeleteCoSo(item.id_toa_nha)}
@@ -284,9 +284,9 @@ export default function AdminSettingsTab({
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {bacUuTienList.map((item) => (
-                <tr key={item.id} className="hover:bg-gray-50/80">
-                  <td className="p-3.5 font-bold text-blue-900">{item.ten_bac}</td>
-                  <td className="p-3.5 text-gray-700">{item.mo_ta_tieu_chi}</td>
+                <tr key={item.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/60">
+                  <td className="p-3.5 font-bold text-blue-900 dark:text-blue-400">{item.ten_bac}</td>
+                  <td className="p-3.5 text-slate-700 dark:text-slate-300">{item.mo_ta_tieu_chi}</td>
                   <td className="p-3.5 text-right">
                     <button
                       onClick={() => onDeleteBac(item.id)}
@@ -310,22 +310,22 @@ export default function AdminSettingsTab({
         <form onSubmit={onSaveSystemConfigs} className="space-y-4 text-xs">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block font-bold text-gray-700 mb-1">Năm học tuyển sinh (NAM_HOC):</label>
+              <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Năm học tuyển sinh (NAM_HOC):</label>
               <input
                 type="text"
                 value={systemConfigs.NAM_HOC}
                 onChange={(e) => onSystemConfigsChange({ ...systemConfigs, NAM_HOC: e.target.value })}
-                className="w-full px-3.5 py-2.5 border rounded-xl font-semibold focus:ring-2 focus:ring-[#0E1E45] focus:outline-none"
+                className="w-full px-3.5 py-2.5 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-xl font-semibold focus:ring-2 focus:ring-[#0E1E45] focus:outline-none"
                 required
               />
             </div>
 
             <div>
-              <label className="block font-bold text-gray-700 mb-1">Trạng thái Cổng (TRANG_THAI_CONG):</label>
+              <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Trạng thái Cổng (TRANG_THAI_CONG):</label>
               <select
                 value={systemConfigs.TRANG_THAI_CONG}
                 onChange={(e) => onSystemConfigsChange({ ...systemConfigs, TRANG_THAI_CONG: e.target.value })}
-                className="w-full px-3.5 py-2.5 border rounded-xl font-semibold focus:ring-2 focus:ring-[#0E1E45] focus:outline-none"
+                className="w-full px-3.5 py-2.5 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-xl font-semibold focus:ring-2 focus:ring-[#0E1E45] focus:outline-none"
               >
                 <option value="AUTO">AUTO (Tự động theo đếm ngược)</option>
                 <option value="OPEN">OPEN (Luôn mở cổng)</option>
@@ -334,34 +334,34 @@ export default function AdminSettingsTab({
             </div>
 
             <div>
-              <label className="block font-bold text-gray-700 mb-1">Thời hạn đếm ngược (DEADLINE_DANG_KY):</label>
+              <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Thời hạn đếm ngược (DEADLINE_DANG_KY):</label>
               <input
                 type="text"
                 value={systemConfigs.DEADLINE_DANG_KY}
                 onChange={(e) => onSystemConfigsChange({ ...systemConfigs, DEADLINE_DANG_KY: e.target.value })}
-                className="w-full px-3.5 py-2.5 border rounded-xl font-mono focus:ring-2 focus:ring-[#0E1E45] focus:outline-none"
+                className="w-full px-3.5 py-2.5 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-xl font-mono focus:ring-2 focus:ring-[#0E1E45] focus:outline-none"
                 required
               />
             </div>
 
             <div>
-              <label className="block font-bold text-gray-700 mb-1">Lịch tiếp sinh tổng quan (NGAY_TIEP_SINH):</label>
+              <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Lịch tiếp sinh tổng quan (NGAY_TIEP_SINH):</label>
               <input
                 type="text"
                 value={systemConfigs.NGAY_TIEP_SINH}
                 onChange={(e) => onSystemConfigsChange({ ...systemConfigs, NGAY_TIEP_SINH: e.target.value })}
-                className="w-full px-3.5 py-2.5 border rounded-xl font-semibold focus:ring-2 focus:ring-[#0E1E45] focus:outline-none"
+                className="w-full px-3.5 py-2.5 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-xl font-semibold focus:ring-2 focus:ring-[#0E1E45] focus:outline-none"
                 required
               />
             </div>
 
             <div className="md:col-span-2">
-              <label className="block font-bold text-gray-700 mb-1">Hotline tư vấn KTX (HOTLINE_KTX):</label>
+              <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Hotline tư vấn KTX (HOTLINE_KTX):</label>
               <input
                 type="text"
                 value={systemConfigs.HOTLINE_KTX}
                 onChange={(e) => onSystemConfigsChange({ ...systemConfigs, HOTLINE_KTX: e.target.value })}
-                className="w-full px-3.5 py-2.5 border rounded-xl font-semibold focus:ring-2 focus:ring-[#0E1E45] focus:outline-none"
+                className="w-full px-3.5 py-2.5 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-xl font-semibold focus:ring-2 focus:ring-[#0E1E45] focus:outline-none"
                 required
               />
             </div>

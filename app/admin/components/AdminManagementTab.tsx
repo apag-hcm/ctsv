@@ -171,8 +171,8 @@ export default function AdminManagementTab({
           <option value="TU_CHOI">Từ chối</option>
         </select>
 
-        <div className="ml-auto text-xs text-gray-500 font-bold pr-1">
-          Kết quả: <span className="text-[#0E1E45]">{filteredRegsCount}</span> / {dormRegsCount}
+        <div className="ml-auto text-xs text-slate-500 dark:text-slate-400 font-bold pr-1">
+          Kết quả: <span className="text-[#0E1E45] dark:text-amber-400">{filteredRegsCount}</span> / {dormRegsCount}
         </div>
       </div>
 
@@ -199,7 +199,7 @@ export default function AdminManagementTab({
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-200 font-medium">
               {paginatedRegs.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="p-12 text-center text-gray-400">
+                  <td colSpan={8} className="p-12 text-center text-slate-400">
                     Không tìm thấy hồ sơ đăng ký KTX nào theo tiêu chí lọc.
                   </td>
                 </tr>
@@ -230,7 +230,7 @@ export default function AdminManagementTab({
                         </a>
                       )}
                     </td>
-                    <td className="p-3.5 text-xs text-gray-700 font-semibold">{r.khu_ktx_dang_ky}</td>
+                    <td className="p-3.5 text-xs text-slate-700 dark:text-slate-300 font-semibold">{r.khu_ktx_dang_ky}</td>
                     <td className="p-3.5 text-center whitespace-nowrap">
                       <span
                         className={`px-2.5 py-1 rounded-full text-[10px] font-bold inline-block ${
@@ -279,7 +279,7 @@ export default function AdminManagementTab({
                           <button
                             disabled={actionLoading}
                             onClick={() => onUpdateStatus(r.ma_ho_so, 'TU_CHOI')}
-                            className="w-16 py-1 bg-gray-200 hover:bg-red-600 hover:text-white text-gray-700 rounded text-[10px] font-bold transition cursor-pointer"
+                            className="w-16 py-1 bg-slate-200 dark:bg-slate-700 hover:bg-red-600 hover:text-white text-slate-700 dark:text-slate-200 rounded text-[10px] font-bold transition cursor-pointer"
                           >
                             Hủy duyệt
                           </button>
@@ -287,7 +287,7 @@ export default function AdminManagementTab({
                           <button
                             disabled={actionLoading}
                             onClick={() => onUpdateStatus(r.ma_ho_so, 'DA_DUYET')}
-                            className="w-16 py-1 bg-gray-200 hover:bg-emerald-600 hover:text-white text-gray-700 rounded text-[10px] font-bold transition cursor-pointer"
+                            className="w-16 py-1 bg-slate-200 dark:bg-slate-700 hover:bg-emerald-600 hover:text-white text-slate-700 dark:text-slate-200 rounded text-[10px] font-bold transition cursor-pointer"
                           >
                             Duyệt lại
                           </button>
@@ -303,7 +303,7 @@ export default function AdminManagementTab({
       </div>
 
       {/* PHÂN TRANG */}
-      <div className="flex flex-col sm:flex-row justify-between items-center gap-3 pt-2 text-xs text-gray-600">
+      <div className="flex flex-col sm:flex-row justify-between items-center gap-3 pt-2 text-xs text-slate-600 dark:text-slate-400">
         <div>
           Hiển thị {filteredRegsCount > 0 ? (currentPage - 1) * itemsPerPage + 1 : 0} -{' '}
           {Math.min(currentPage * itemsPerPage, filteredRegsCount)} trong số{' '}
@@ -314,7 +314,7 @@ export default function AdminManagementTab({
           <button
             disabled={currentPage === 1}
             onClick={() => onPageChange(Math.max(currentPage - 1, 1))}
-            className="px-3 py-1.5 border rounded-lg hover:bg-gray-100 disabled:opacity-40 font-semibold cursor-pointer"
+            className="px-3 py-1.5 border border-slate-300 dark:border-slate-700 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 font-semibold cursor-pointer"
           >
             &lt; Trước
           </button>
@@ -329,7 +329,7 @@ export default function AdminManagementTab({
                 className={`w-8 h-8 rounded-lg font-bold transition cursor-pointer ${
                   currentPage === pageNum
                     ? 'bg-[#0E1E45] text-white shadow-sm'
-                    : 'border hover:bg-gray-100 text-gray-700'
+                    : 'border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
                 }`}
               >
                 {pageNum}
@@ -342,7 +342,7 @@ export default function AdminManagementTab({
           <button
             disabled={currentPage >= totalPages}
             onClick={() => onPageChange(Math.min(currentPage + 1, totalPages))}
-            className="px-3 py-1.5 border rounded-lg hover:bg-gray-100 disabled:opacity-40 font-semibold cursor-pointer"
+            className="px-3 py-1.5 border border-slate-300 dark:border-slate-700 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 font-semibold cursor-pointer"
           >
             Sau &gt;
           </button>

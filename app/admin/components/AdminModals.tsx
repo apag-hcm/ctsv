@@ -91,7 +91,7 @@ export default function AdminModals({
               <h3 className="text-lg font-bold text-[#0E1E45] dark:text-white flex items-center gap-2">
                 <span>📊</span> Tùy Chọn Trường Dữ Liệu Xuất Excel
               </h3>
-              <p className="text-xs text-gray-500 mt-1">
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                 Tích chọn những thông tin bạn muốn hiển thị trong file Excel ({filteredRegsCount} dòng dữ liệu theo bộ lọc).
               </p>
             </div>
@@ -120,7 +120,7 @@ export default function AdminModals({
               >
                 ⭐ Mặc định cơ bản
               </button>
-              <span className="ml-auto text-gray-500 text-xs font-bold">
+              <span className="ml-auto text-slate-500 dark:text-slate-400 text-xs font-bold">
                 Đã chọn: <strong className="text-[#0E1E45] dark:text-white">{selectedExportKeys.length}</strong> /{' '}
                 {EXPORT_COLUMNS_CONFIG.length} cột
               </span>
@@ -128,8 +128,8 @@ export default function AdminModals({
 
             <div className="overflow-y-auto space-y-4 pr-1 text-xs flex-1">
               {Object.entries(groupedExportColumns).map(([groupName, cols]) => (
-                <div key={groupName} className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
-                  <div className="font-bold text-gray-800 uppercase tracking-wider text-[11px] flex items-center gap-1.5">
+                <div key={groupName} className="p-3.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl space-y-2">
+                  <div className="font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider text-[11px] flex items-center gap-1.5">
                     <span>📁</span> {groupName} ({cols.length} trường)
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -141,7 +141,7 @@ export default function AdminModals({
                           className={`flex items-center gap-2 p-2 rounded-lg border transition cursor-pointer ${
                             isChecked
                               ? 'bg-blue-50 border-blue-300 text-blue-900 font-bold'
-                              : 'bg-white border-gray-200 text-gray-700 hover:bg-gray-50'
+                              : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700'
                           }`}
                         >
                           <input
@@ -198,8 +198,8 @@ export default function AdminModals({
             <div className="text-center space-y-1">
               <span className="text-3xl">📥</span>
               <h3 className="text-base font-bold text-[#0E1E45] dark:text-white">Chọn Chế Độ Nạp Danh Sách Trúng Tuyển</h3>
-              <p className="text-xs text-gray-500">
-                Tệp phát hiện: <strong className="text-gray-900 font-mono">{selectedImportFile?.name}</strong>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Tệp phát hiện: <strong className="text-slate-900 dark:text-slate-100 font-mono">{selectedImportFile?.name}</strong>
               </p>
             </div>
 
@@ -237,7 +237,7 @@ export default function AdminModals({
               <button
                 type="button"
                 onClick={onCloseImportModal}
-                className="px-4 py-1.5 text-xs text-gray-500 hover:text-gray-800 font-semibold"
+                className="px-4 py-1.5 text-xs text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:text-slate-200 font-semibold"
               >
                 Hủy bỏ
               </button>
@@ -262,7 +262,7 @@ export default function AdminModals({
                   {editItem ? 'Chỉnh Sửa Tùy Chọn' : 'Thêm Tùy Chọn Mới'}
                 </h3>
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     {modalType === 'NGANH'
                       ? 'Tên Ngành Học (*):'
                       : modalType === 'HAN_BHYT'
@@ -274,16 +274,16 @@ export default function AdminModals({
                     value={formGeneric.ten}
                     onChange={(e) => onChangeFormGeneric({ ...formGeneric, ten: e.target.value })}
                     required
-                    className="w-full px-3 py-2 border rounded-lg text-xs font-semibold focus:ring-2 focus:ring-[#0E1E45] focus:outline-none"
+                    className="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-lg text-xs font-semibold focus:ring-2 focus:ring-[#0E1E45] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 mb-1">Thứ tự ưu tiên hiển thị:</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Thứ tự ưu tiên hiển thị:</label>
                   <input
                     type="number"
                     value={formGeneric.thu_tu}
                     onChange={(e) => onChangeFormGeneric({ ...formGeneric, thu_tu: Number(e.target.value) })}
-                    className="w-full px-3 py-2 border rounded-lg text-xs"
+                    className="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-lg text-xs"
                   />
                 </div>
                 <button
@@ -301,25 +301,25 @@ export default function AdminModals({
                   {editItem ? 'Chỉnh Sửa Ngày Nhập Học' : 'Thêm Ngày Nhập Học Mới'}
                 </h3>
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 mb-1">Tiêu đề ngày (*):</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Tiêu đề ngày (*):</label>
                   <input
                     type="text"
                     placeholder="VD: Ngày 25/8/2027"
                     value={formLich.tieu_de_ngay}
                     onChange={(e) => onChangeFormLich({ ...formLich, tieu_de_ngay: e.target.value })}
                     required
-                    className="w-full px-3 py-2 border rounded-lg text-xs"
+                    className="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-lg text-xs"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 mb-1">Danh sách ngành học (*):</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Danh sách ngành học (*):</label>
                   <textarea
                     rows={3}
                     placeholder="VD: Ngành: Quản lý nhà nước, Quản trị văn phòng..."
                     value={formLich.danh_sach_nganh}
                     onChange={(e) => onChangeFormLich({ ...formLich, danh_sach_nganh: e.target.value })}
                     required
-                    className="w-full px-3 py-2 border rounded-lg text-xs"
+                    className="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-lg text-xs"
                   />
                 </div>
                 <button
@@ -335,35 +335,35 @@ export default function AdminModals({
               <form onSubmit={onSaveCoSo} className="space-y-4">
                 <h3 className="font-bold text-base text-[#0E1E45] dark:text-white">Thêm Cơ Sở Ký Túc Xá</h3>
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 mb-1">Tên cơ sở KTX (*):</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Tên cơ sở KTX (*):</label>
                   <input
                     type="text"
                     placeholder="VD: KTX 3 tầng (Số 10 đường 3/2)"
                     value={formCoSo.ten_toa_nha}
                     onChange={(e) => onChangeFormCoSo({ ...formCoSo, ten_toa_nha: e.target.value })}
                     required
-                    className="w-full px-3 py-2 border rounded-lg text-xs"
+                    className="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-lg text-xs"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 mb-1">Định mức giá (*):</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Định mức giá (*):</label>
                   <input
                     type="text"
                     placeholder="VD: 900.000đ / SV / tháng"
                     value={formCoSo.loai_phong}
                     onChange={(e) => onChangeFormCoSo({ ...formCoSo, loai_phong: e.target.value })}
                     required
-                    className="w-full px-3 py-2 border rounded-lg text-xs"
+                    className="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-lg text-xs"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 mb-1">Tổng số chỗ (*):</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Tổng số chỗ (*):</label>
                   <input
                     type="number"
                     value={formCoSo.tong_so_giuong}
                     onChange={(e) => onChangeFormCoSo({ ...formCoSo, tong_so_giuong: Number(e.target.value) })}
                     required
-                    className="w-full px-3 py-2 border rounded-lg text-xs"
+                    className="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-lg text-xs"
                   />
                 </div>
                 <button
@@ -379,25 +379,25 @@ export default function AdminModals({
               <form onSubmit={onSaveBac} className="space-y-4">
                 <h3 className="font-bold text-base text-[#0E1E45] dark:text-white">Thêm Bậc Ưu Tiên Xét Duyệt</h3>
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 mb-1">Tên bậc ưu tiên (*):</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Tên bậc ưu tiên (*):</label>
                   <input
                     type="text"
                     placeholder="VD: Bậc 1: Chính sách xã hội"
                     value={formBac.ten_bac}
                     onChange={(e) => onChangeFormBac({ ...formBac, ten_bac: e.target.value })}
                     required
-                    className="w-full px-3 py-2 border rounded-lg text-xs"
+                    className="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-lg text-xs"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 mb-1">Mô tả tiêu chí xét duyệt (*):</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Mô tả tiêu chí xét duyệt (*):</label>
                   <textarea
                     rows={3}
                     placeholder="VD: Khuyết tật; con Liệt sĩ, thương binh..."
                     value={formBac.mo_ta_tieu_chi}
                     onChange={(e) => onChangeFormBac({ ...formBac, mo_ta_tieu_chi: e.target.value })}
                     required
-                    className="w-full px-3 py-2 border rounded-lg text-xs"
+                    className="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-lg text-xs"
                   />
                 </div>
                 <button
@@ -422,35 +422,35 @@ export default function AdminModals({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 mb-1">Họ và Tên (*):</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Họ và Tên (*):</label>
                   <input
                     type="text"
                     placeholder="VD: ThS. Nguyễn Văn A"
                     value={formAdminUser.ho_ten}
                     onChange={(e) => onChangeFormAdminUser({ ...formAdminUser, ho_ten: e.target.value })}
                     required
-                    className="w-full px-3 py-2 border rounded-lg text-xs font-medium"
+                    className="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-lg text-xs font-medium"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 mb-1">Email đăng nhập (*):</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Email đăng nhập (*):</label>
                   <input
                     type="email"
                     placeholder="VD: canbo1@apag.edu.vn"
                     value={formAdminUser.email}
                     onChange={(e) => onChangeFormAdminUser({ ...formAdminUser, email: e.target.value })}
                     required
-                    className="w-full px-3 py-2 border rounded-lg text-xs font-mono"
+                    className="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-lg text-xs font-mono"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 mb-1">Phân quyền vai trò (*):</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Phân quyền vai trò (*):</label>
                   <select
                     value={formAdminUser.role_khoa}
                     onChange={(e) => onChangeFormAdminUser({ ...formAdminUser, role_khoa: e.target.value })}
-                    className="w-full px-3 py-2 border rounded-lg text-xs font-bold"
+                    className="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-lg text-xs font-bold"
                   >
                     <option value="SUPER_ADMIN">SUPER_ADMIN (Toàn quyền Quản trị &amp; Phân quyền)</option>
                     <option value="QUAN_LY_KTX">QUAN_LY_KTX (Cán bộ Xét duyệt KTX)</option>

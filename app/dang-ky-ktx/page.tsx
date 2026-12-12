@@ -194,7 +194,7 @@ export default function DangKyKTXPage() {
         {/* BƯỚC 1: CHỌN PHÒNG */}
         {step === 1 && (
           <div className="space-y-4">
-            <h3 className="text-base font-semibold text-gray-700">
+            <h3 className="text-base font-semibold text-slate-700 dark:text-slate-300">
               Danh sách phòng phù hợp ({student.gioi_tinh}):
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -205,12 +205,12 @@ export default function DangKyKTXPage() {
                   className={`p-5 rounded-xl border cursor-pointer transition ${
                     selectedRoom?.id === r.id
                       ? 'border-[#8B0000] bg-red-50 ring-2 ring-[#8B0000]'
-                      : 'border-gray-200 bg-white hover:border-gray-400'
+                      : 'border-gray-200 bg-white dark:border-slate-700 dark:bg-slate-900 hover:border-gray-400 dark:hover:border-slate-500'
                   }`}
                 >
                   <div className="flex justify-between items-start">
                     <div>
-                      <h4 className="font-bold text-lg text-gray-800">
+                      <h4 className="font-bold text-lg text-slate-800 dark:text-slate-200">
                         {r.toa_nha} - {r.so_phong}
                       </h4>
                       <p className="text-xs text-gray-500 mt-1">
@@ -239,16 +239,16 @@ export default function DangKyKTXPage() {
 
         {/* BƯỚC 2: DIỆN ƯU TIÊN */}
         {step === 2 && (
-          <div className="bg-white p-6 rounded-xl border border-gray-200 space-y-4 max-w-xl">
-            <h3 className="font-bold text-gray-800">Khai báo diện ưu tiên</h3>
+          <div className="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 space-y-4 max-w-xl">
+            <h3 className="font-bold text-slate-800 dark:text-slate-200">Khai báo diện ưu tiên</h3>
             <div>
-              <label className="block text-xs font-semibold text-gray-600 mb-1">
+              <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">
                 Đối tượng ưu tiên:
               </label>
               <select
                 value={priority}
                 onChange={(e) => setPriority(e.target.value)}
-                className="w-full px-3 py-2 border rounded-lg text-sm"
+                className="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-lg text-sm"
               >
                 <option value="Không">Không thuộc diện ưu tiên</option>
                 <option value="Hộ nghèo/Cận nghèo">Hộ nghèo / Cận nghèo</option>
@@ -262,7 +262,7 @@ export default function DangKyKTXPage() {
             </div>
             {priority !== 'Không' && (
               <div>
-                <label className="block text-xs font-semibold text-gray-600 mb-1">
+                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">
                   Đường dẫn minh chứng (Google Drive / Ảnh):
                 </label>
                 <input
@@ -270,14 +270,14 @@ export default function DangKyKTXPage() {
                   placeholder="https://..."
                   value={proofUrl}
                   onChange={(e) => setProofUrl(e.target.value)}
-                  className="w-full px-3 py-2 border rounded-lg text-sm"
+                  className="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-lg text-sm"
                 />
               </div>
             )}
             <div className="flex space-x-3 pt-4">
               <button
                 onClick={() => setStep(1)}
-                className="px-4 py-2 border rounded-lg text-sm text-gray-600 cursor-pointer"
+                className="px-4 py-2 border rounded-lg text-sm text-slate-600 dark:text-slate-400 cursor-pointer"
               >
                 ← Quay lại
               </button>
@@ -293,9 +293,9 @@ export default function DangKyKTXPage() {
 
         {/* BƯỚC 3: KÊ KHAI BHYT & NƠI KCB BAN ĐẦU (CHUẨN MẪU D03-TS) */}
         {step === 3 && (
-          <div className="bg-white p-6 sm:p-8 rounded-2xl border border-gray-200 space-y-6 max-w-2xl">
+          <div className="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-6 max-w-2xl">
             <div>
-              <h3 className="font-bold text-gray-900 text-base flex items-center gap-2">
+              <h3 className="font-bold text-slate-900 dark:text-slate-100 text-base flex items-center gap-2">
                 <span>🏥</span> Kê Khai Thông Tin BHYT & Nơi Đăng Ký KCB Ban Đầu
               </h3>
               <p className="text-xs text-gray-500 mt-1">
@@ -306,7 +306,7 @@ export default function DangKyKTXPage() {
             <div className="space-y-4 text-xs sm:text-sm">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-bold text-gray-700 mb-1">
+                  <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Mã số BHXH (10 số nếu đã có thẻ cũ):
                   </label>
                   <input
@@ -316,18 +316,18 @@ export default function DangKyKTXPage() {
                     onChange={handleBhytChange}
                     placeholder="VD: 792xxxxxxx"
                     maxLength={10}
-                    className="w-full px-3 py-2.5 border rounded-xl font-mono focus:ring-2 focus:ring-[#0E1E45] focus:outline-none"
+                    className="w-full px-3 py-2.5 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-xl font-mono focus:ring-2 focus:ring-[#0E1E45] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block font-bold text-gray-700 mb-1">
+                  <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Đối tượng tham gia BHYT (*):
                   </label>
                   <select
                     name="doi_tuong_bhyt"
                     value={bhytData.doi_tuong_bhyt}
                     onChange={handleBhytChange}
-                    className="w-full px-3 py-2.5 border rounded-xl font-semibold focus:outline-none"
+                    className="w-full px-3 py-2.5 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-xl font-semibold focus:outline-none"
                   >
                     <option value="Học sinh, sinh viên">Học sinh, sinh viên</option>
                     <option value="Cận nghèo / Chính sách">Cận nghèo / Hộ gia đình chính sách</option>
@@ -337,14 +337,14 @@ export default function DangKyKTXPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-bold text-gray-700 mb-1">
+                  <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Tỉnh / Thành phố KCB ban đầu (*):
                   </label>
                   <select
                     name="tinh_kcb"
                     value={bhytData.tinh_kcb}
                     onChange={handleBhytChange}
-                    className="w-full px-3 py-2.5 border rounded-xl font-semibold focus:outline-none"
+                    className="w-full px-3 py-2.5 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-xl font-semibold focus:outline-none"
                   >
                     {danhSachTinh.map((t) => (
                       <option key={t.id} value={t.id}>
@@ -354,7 +354,7 @@ export default function DangKyKTXPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block font-bold text-gray-700 mb-1">
+                  <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Bệnh viện nhận KCB ban đầu (*):
                   </label>
                   <select
@@ -362,7 +362,7 @@ export default function DangKyKTXPage() {
                     value={bhytData.benh_vien_kcb}
                     onChange={handleBhytChange}
                     required
-                    className="w-full px-3 py-2.5 border rounded-xl font-semibold focus:outline-none"
+                    className="w-full px-3 py-2.5 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-xl font-semibold focus:outline-none"
                   >
                     <option value="">-- Chọn bệnh viện KCB --</option>
                     {(danhSachBenhVien[bhytData.tinh_kcb] || []).map((bv) => (
@@ -376,29 +376,29 @@ export default function DangKyKTXPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-bold text-gray-700 mb-1">Quốc tịch:</label>
+                  <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Quốc tịch:</label>
                   <input
                     type="text"
                     name="quoc_tich"
                     value={bhytData.quoc_tich}
                     onChange={handleBhytChange}
-                    className="w-full px-3 py-2.5 border rounded-xl"
+                    className="w-full px-3 py-2.5 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-xl"
                   />
                 </div>
                 <div>
-                  <label className="block font-bold text-gray-700 mb-1">Dân tộc:</label>
+                  <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Dân tộc:</label>
                   <input
                     type="text"
                     name="dan_toc"
                     value={bhytData.dan_toc}
                     onChange={handleBhytChange}
-                    className="w-full px-3 py-2.5 border rounded-xl"
+                    className="w-full px-3 py-2.5 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-xl"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block font-bold text-gray-700 mb-1">
+                <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
                   Địa chỉ nhận thẻ / Thường trú chi tiết (*):
                 </label>
                 <input
@@ -408,7 +408,7 @@ export default function DangKyKTXPage() {
                   onChange={handleBhytChange}
                   placeholder="Số nhà, tên đường, Phường/Xã, Quận/Huyện..."
                   required
-                  className="w-full px-3 py-2.5 border rounded-xl"
+                  className="w-full px-3 py-2.5 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-xl"
                 />
               </div>
             </div>
@@ -416,7 +416,7 @@ export default function DangKyKTXPage() {
             <div className="flex space-x-3 pt-4 border-t">
               <button
                 onClick={() => setStep(2)}
-                className="px-4 py-2 border rounded-xl text-sm text-gray-600 cursor-pointer"
+                className="px-4 py-2 border rounded-xl text-sm text-slate-600 dark:text-slate-400 cursor-pointer"
               >
                 ← Quay lại
               </button>
@@ -433,11 +433,11 @@ export default function DangKyKTXPage() {
 
         {/* BƯỚC 4: XÁC NHẬN */}
         {step === 4 && (
-          <div className="bg-white p-6 rounded-xl border border-gray-200 space-y-4 max-w-xl">
-            <h3 className="font-bold text-gray-800 text-lg">
+          <div className="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 space-y-4 max-w-xl">
+            <h3 className="font-bold text-slate-800 dark:text-slate-200 text-lg">
               Xác nhận thông tin đăng ký
             </h3>
-            <div className="text-xs sm:text-sm space-y-2 text-gray-700 bg-gray-50 p-4 rounded-xl">
+            <div className="text-xs sm:text-sm space-y-2 text-slate-700 dark:text-slate-300 bg-gray-50 p-4 rounded-xl">
               <p><strong>Họ tên:</strong> {student.ho_ten}</p>
               <p><strong>CCCD:</strong> {student.cccd}</p>
               <p><strong>Phòng đăng ký:</strong> {selectedRoom?.toa_nha} - {selectedRoom?.so_phong}</p>
@@ -448,7 +448,7 @@ export default function DangKyKTXPage() {
             <div className="flex space-x-3 pt-4">
               <button
                 onClick={() => setStep(3)}
-                className="px-4 py-2 border rounded-lg text-sm text-gray-600 cursor-pointer"
+                className="px-4 py-2 border rounded-lg text-sm text-slate-600 dark:text-slate-400 cursor-pointer"
               >
                 Sửa lại
               </button>
@@ -470,7 +470,7 @@ export default function DangKyKTXPage() {
             <h3 className="text-xl font-bold text-green-800">
               Đăng Ký & Kê Khai BHYT Thành Công!
             </h3>
-            <p className="text-sm text-gray-600 max-w-md mx-auto">
+            <p className="text-sm text-slate-600 dark:text-slate-400 max-w-md mx-auto">
               Hệ thống đã lưu thông tin giữ chỗ KTX và dữ liệu BHYT mẫu D03-TS của bạn. Vui lòng in đơn A4 dưới đây để nộp.
             </p>
             <div className="pt-4 flex justify-center space-x-4">

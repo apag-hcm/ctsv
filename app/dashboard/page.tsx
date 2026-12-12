@@ -353,7 +353,7 @@ export default function StudentDashboardPage() {
                   type="text"
                   value={formData.cccd}
                   disabled
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-gray-100 font-mono font-bold text-gray-600"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/70 font-mono font-bold text-slate-600 dark:text-slate-400"
                 />
               </div>
 
@@ -595,7 +595,7 @@ export default function StudentDashboardPage() {
                     ))}
                   </datalist>
 
-                  <p className="text-[11px] text-gray-500 mt-1.5">
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">
                     {formData.tinh_kcb ? (
                       <>
                         Hệ thống đã nạp <strong className="text-blue-900 font-bold">{danhSachBenhVienTheoTinh.length}</strong> cơ sở y tế đủ điều kiện. Bạn có thể nhấn mũi tên hoặc gõ tên bệnh viện để tìm nhanh.
@@ -688,13 +688,13 @@ export default function StudentDashboardPage() {
                 </div>
               </div>
             ) : (
-              <p className="text-gray-500 italic">Thí sinh chọn không lưu trú tại Ký túc xá Học viện.</p>
+              <p className="text-slate-500 dark:text-slate-400 italic">Thí sinh chọn không lưu trú tại Ký túc xá Học viện.</p>
             )}
           </div>
 
           {/* NÚT HOÀN TẤT HỒ SƠ */}
           <div className="pt-4 border-t flex flex-col sm:flex-row justify-between items-center gap-4">
-            <p className="text-[11px] text-gray-500 italic">
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 italic">
               * Sinh viên cam đoan các thông tin kê khai trên là hoàn toàn chính xác theo căn cước công dân và CSDL bảo hiểm xã hội.
             </p>
 
