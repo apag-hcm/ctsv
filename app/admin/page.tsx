@@ -4,7 +4,7 @@ import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react'
 import * as XLSX from 'xlsx';
 import { supabase } from '@/utils/supabase/client';
 import { parseExcelFile, exportToExcel } from '@/utils/excelMapper';
-import { exportToVbhxhExcel, VbhxhStudentRecord } from '@/utils/vbhxhExporter';
+import { exportToVbhxhExcel, validateVbhxhRecords, VbhxhStudentRecord } from '@/utils/vbhxhExporter';
 import {
   AdminUser,
   EXPORT_COLUMNS_CONFIG,
@@ -443,13 +443,38 @@ export default function APAGAdminKTXPortal() {
     setShowExportModal(false);
   };
 
-  const handleExportVbhxh = () => {
+  const handleExportVbhxh = async () => {
     if (vbhxhRecords.length === 0) {
       alert('Chưa có dữ liệu sinh viên để xuất file vBHXH!');
       return;
     }
-    const nowStr = new Date().toISOString().slice(0, 10);
-    exportToVbhxhExcel(vbhxhRecords, `Ho_So_vBHXH_APAG_${nowStr}`);
+
+    const validation = validateVbhxhRecords(vbhxhRecords);
+    if (validation.issues.length > 0) {
+      const sample = validation.issues
+        .slice(0, 5)
+        .map((i) => `- ${i.ho_ten} (${i.cccd}): thiếu ${i.missingFields.join(', ')}`)
+        .join('\n');
+      const more = validation.issues.length > 5 ? `\n...và ${validation.issues.length - 5} hồ sơ khác.` : '';
+      const proceed = confirm(
+        `📋 KIỂM TRA DỮ LIỆU vBHXH:\n` +
+          `• Hợp lệ đầy đủ: ${validation.validCount} / ${validation.total} hồ sơ\n` +
+          `• Thiếu / sai định dạng: ${validation.issues.length} hồ sơ\n\n` +
+          `${sample}${more}\n\n` +
+          `Các ô thiếu sẽ được tô vàng trong file Excel để bạn bổ sung.\nBạn vẫn muốn xuất file ngay không?`
+      );
+      if (!proceed) return;
+    }
+
+    try {
+      setActionLoading(true);
+      const nowStr = new Date().toISOString().slice(0, 10);
+      await exportToVbhxhExcel(vbhxhRecords, `Ho_So_vBHXH_APAG_${nowStr}`);
+    } catch (err: any) {
+      alert('Lỗi xuất file vBHXH: ' + (err.message || err));
+    } finally {
+      setActionLoading(false);
+    }
   };
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
