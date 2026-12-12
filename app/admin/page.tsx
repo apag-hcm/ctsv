@@ -628,11 +628,14 @@ export default function APAGAdminKTXPortal() {
 
   const handleSaveCoSo = async (e: React.FormEvent) => {
     e.preventDefault();
-    const { error } = await supabase
-      .from('co_so_ktx')
-      .insert([{ ...formCoSo, so_giuong_trong: formCoSo.tong_so_giuong }]);
-    if (error) return alert('Lỗi thêm cơ sở: ' + error.message);
+    const { error } = editItem
+      ? await supabase.from('co_so_ktx').update(formCoSo).eq('id_toa_nha', editItem.id_toa_nha)
+      : await supabase
+          .from('co_so_ktx')
+          .insert([{ ...formCoSo, so_giuong_trong: formCoSo.tong_so_giuong }]);
+    if (error) return alert('Lỗi lưu cơ sở: ' + error.message);
     setModalType(null);
+    setEditItem(null);
     loadAllData();
   };
 
@@ -646,9 +649,12 @@ export default function APAGAdminKTXPortal() {
 
   const handleSaveBac = async (e: React.FormEvent) => {
     e.preventDefault();
-    const { error } = await supabase.from('danh_muc_bac_uu_tien').insert([formBac]);
-    if (error) return alert('Lỗi thêm bậc ưu tiên: ' + error.message);
+    const { error } = editItem
+      ? await supabase.from('danh_muc_bac_uu_tien').update(formBac).eq('id', editItem.id)
+      : await supabase.from('danh_muc_bac_uu_tien').insert([formBac]);
+    if (error) return alert('Lỗi lưu bậc ưu tiên: ' + error.message);
     setModalType(null);
+    setEditItem(null);
     loadAllData();
   };
 
@@ -972,13 +978,22 @@ export default function APAGAdminKTXPortal() {
               setModalType('LICH');
             }}
             onDeleteLich={handleDeleteLich}
-            onOpenCoSoModal={() => {
-              setFormCoSo({ ten_toa_nha: '', loai_phong: '', tong_so_giuong: 150 });
+            onOpenCoSoModal={(item) => {
+              setFormCoSo({
+                ten_toa_nha: item ? item.ten_toa_nha : '',
+                loai_phong: item ? item.loai_phong : '',
+                tong_so_giuong: item ? item.tong_so_giuong : 150,
+              });
+              setEditItem(item);
               setModalType('COSO');
             }}
             onDeleteCoSo={handleDeleteCoSo}
-            onOpenBacModal={() => {
-              setFormBac({ ten_bac: '', mo_ta_tieu_chi: '' });
+            onOpenBacModal={(item) => {
+              setFormBac({
+                ten_bac: item ? item.ten_bac : '',
+                mo_ta_tieu_chi: item ? item.mo_ta_tieu_chi : '',
+              });
+              setEditItem(item);
               setModalType('BAC');
             }}
             onDeleteBac={handleDeleteBac}

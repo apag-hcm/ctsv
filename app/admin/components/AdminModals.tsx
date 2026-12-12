@@ -333,7 +333,9 @@ export default function AdminModals({
 
             {modalType === 'COSO' && (
               <form onSubmit={onSaveCoSo} className="space-y-4">
-                <h3 className="font-bold text-base text-[#0E1E45] dark:text-white">Thêm Cơ Sở Ký Túc Xá</h3>
+                <h3 className="font-bold text-base text-[#0E1E45] dark:text-white">
+                  {editItem ? 'Chỉnh Sửa Cơ Sở Ký Túc Xá' : 'Thêm Cơ Sở Ký Túc Xá'}
+                </h3>
                 <div>
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Tên cơ sở KTX (*):</label>
                   <input
@@ -368,16 +370,18 @@ export default function AdminModals({
                 </div>
                 <button
                   type="submit"
-                  className="w-full py-2 bg-emerald-600 text-white rounded-lg text-xs font-bold cursor-pointer"
+                  className="w-full py-2 bg-emerald-600 text-white rounded-lg text-xs font-bold cursor-pointer hover:bg-emerald-700"
                 >
-                  Lưu Cơ Sở KTX
+                  {editItem ? 'Cập Nhật Cơ Sở KTX' : 'Lưu Cơ Sở KTX'}
                 </button>
               </form>
             )}
 
             {modalType === 'BAC' && (
               <form onSubmit={onSaveBac} className="space-y-4">
-                <h3 className="font-bold text-base text-[#0E1E45] dark:text-white">Thêm Bậc Ưu Tiên Xét Duyệt</h3>
+                <h3 className="font-bold text-base text-[#0E1E45] dark:text-white">
+                  {editItem ? 'Chỉnh Sửa Bậc Ưu Tiên' : 'Thêm Bậc Ưu Tiên Xét Duyệt'}
+                </h3>
                 <div>
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Tên bậc ưu tiên (*):</label>
                   <input
@@ -402,9 +406,9 @@ export default function AdminModals({
                 </div>
                 <button
                   type="submit"
-                  className="w-full py-2 bg-[#0E1E45] text-white rounded-lg text-xs font-bold cursor-pointer"
+                  className="w-full py-2 bg-[#0E1E45] text-white rounded-lg text-xs font-bold cursor-pointer hover:bg-blue-900"
                 >
-                  Lưu Bậc Ưu Tiên
+                  {editItem ? 'Cập Nhật Bậc Ưu Tiên' : 'Lưu Bậc Ưu Tiên'}
                 </button>
               </form>
             )}

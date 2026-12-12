@@ -18,9 +18,9 @@ interface AdminSettingsTabProps {
   onDeleteGenericOption: (tableName: string, id: number) => void;
   onOpenLichModal: (item: any | null) => void;
   onDeleteLich: (id: string) => void;
-  onOpenCoSoModal: () => void;
+  onOpenCoSoModal: (item: any | null) => void;
   onDeleteCoSo: (id: string) => void;
-  onOpenBacModal: () => void;
+  onOpenBacModal: (item: any | null) => void;
   onDeleteBac: (id: string) => void;
 }
 
@@ -222,21 +222,21 @@ export default function AdminSettingsTab({
             <span>🏢</span> Quản lý Tòa nhà &amp; Cơ sở Ký túc xá
           </h3>
           <button
-            onClick={onOpenCoSoModal}
+            onClick={() => onOpenCoSoModal(null)}
             className="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1 shadow-sm cursor-pointer"
           >
             + Thêm Cơ Sở
           </button>
         </div>
 
-        <div className="border border-gray-200 rounded-xl overflow-x-auto">
+        <div className="border border-gray-200 dark:border-slate-700 rounded-xl overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead className="bg-slate-50 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold">
               <tr>
                 <th className="p-3.5">Tên Cơ Sở KTX</th>
                 <th className="p-3.5">Định Mức Giá</th>
                 <th className="p-3.5">Tổng Số Chỗ</th>
-                <th className="p-3.5 text-right w-24">Thao Tác</th>
+                <th className="p-3.5 text-right w-32">Thao Tác</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -245,10 +245,16 @@ export default function AdminSettingsTab({
                   <td className="p-3.5 font-bold text-slate-900 dark:text-white">{item.ten_toa_nha}</td>
                   <td className="p-3.5 font-bold text-amber-700 dark:text-amber-400">{item.loai_phong}</td>
                   <td className="p-3.5 font-bold text-blue-900 dark:text-blue-400">{item.tong_so_giuong} chỗ</td>
-                  <td className="p-3.5 text-right">
+                  <td className="p-3.5 text-right space-x-2 whitespace-nowrap">
+                    <button
+                      onClick={() => onOpenCoSoModal(item)}
+                      className="px-2.5 py-1 border border-blue-600 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 rounded text-[11px] font-bold cursor-pointer"
+                    >
+                      📝 Sửa
+                    </button>
                     <button
                       onClick={() => onDeleteCoSo(item.id_toa_nha)}
-                      className="px-2.5 py-1 border border-red-600 text-red-600 hover:bg-red-50 rounded text-[11px] font-bold cursor-pointer"
+                      className="px-2.5 py-1 border border-red-600 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 rounded text-[11px] font-bold cursor-pointer"
                     >
                       🗑️ Xóa
                     </button>
@@ -266,20 +272,20 @@ export default function AdminSettingsTab({
             <span>💎</span> Quản lý Bậc Ưu Tiên Xét Duyệt
           </h3>
           <button
-            onClick={onOpenBacModal}
+            onClick={() => onOpenBacModal(null)}
             className="bg-[#0E1E45] hover:bg-blue-900 text-white px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1 shadow-sm cursor-pointer"
           >
             + Thêm Bậc Mới
           </button>
         </div>
 
-        <div className="border border-gray-200 rounded-xl overflow-x-auto">
+        <div className="border border-gray-200 dark:border-slate-700 rounded-xl overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead className="bg-slate-50 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold">
               <tr>
                 <th className="p-3.5 w-64">Tên Bậc Ưu Tiên</th>
                 <th className="p-3.5">Mô Tả Tiêu Chí Xét Duyệt</th>
-                <th className="p-3.5 text-right w-24">Thao Tác</th>
+                <th className="p-3.5 text-right w-32">Thao Tác</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -287,10 +293,16 @@ export default function AdminSettingsTab({
                 <tr key={item.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/60">
                   <td className="p-3.5 font-bold text-blue-900 dark:text-blue-400">{item.ten_bac}</td>
                   <td className="p-3.5 text-slate-700 dark:text-slate-300">{item.mo_ta_tieu_chi}</td>
-                  <td className="p-3.5 text-right">
+                  <td className="p-3.5 text-right space-x-2 whitespace-nowrap">
+                    <button
+                      onClick={() => onOpenBacModal(item)}
+                      className="px-2.5 py-1 border border-blue-600 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 rounded text-[11px] font-bold cursor-pointer"
+                    >
+                      📝 Sửa
+                    </button>
                     <button
                       onClick={() => onDeleteBac(item.id)}
-                      className="px-2.5 py-1 border border-red-600 text-red-600 hover:bg-red-50 rounded text-[11px] font-bold cursor-pointer"
+                      className="px-2.5 py-1 border border-red-600 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 rounded text-[11px] font-bold cursor-pointer"
                     >
                       🗑️ Xóa
                     </button>
