@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { supabase } from '@/utils/supabase/client';
+import ThemeToggleButton from '../components/ThemeToggleButton';
 
 export default function DangKyKTXPage() {
   const router = useRouter();
@@ -149,21 +150,24 @@ export default function DangKyKTXPage() {
   if (!student) return null;
 
   return (
-    <div className="min-h-screen bg-gray-50 p-4 sm:p-6 lg:p-8 text-gray-900">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 p-4 sm:p-6 lg:p-8 text-slate-900 dark:text-slate-100 transition-colors">
       <div className="max-w-5xl mx-auto space-y-6">
-      {/* GIAO DIỆN BƯỚC ĐĂNG KÝ (ẨN KHI IN) */}
-      <div className="no-print">
-        <div className="flex items-center justify-between mb-6">
-          <h1 className="text-xl sm:text-2xl font-bold text-gray-800">
-            Hoàn Thiện Hồ Sơ KTX & Kê Khai BHYT
-          </h1>
-          <button
-            onClick={() => router.push('/dashboard')}
-            className="text-sm text-gray-600 hover:underline cursor-pointer"
-          >
-            ← Quay lại Dashboard
-          </button>
-        </div>
+        {/* GIAO DIỆN BƯỚC ĐĂNG KÝ (ẨN KHI IN) */}
+        <div className="no-print">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <h1 className="text-xl sm:text-2xl font-bold text-slate-800 dark:text-white">
+              Hoàn Thiện Hồ Sơ KTX &amp; Kê Khai BHYT
+            </h1>
+            <div className="flex items-center gap-2">
+              <ThemeToggleButton />
+              <button
+                onClick={() => router.push('/dashboard')}
+                className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 hover:underline cursor-pointer"
+              >
+                ← Quay lại Dashboard
+              </button>
+            </div>
+          </div>
 
         {/* Thanh tiến trình Step-by-step */}
         <div className="flex justify-between items-center mb-8 border-b pb-4 overflow-x-auto gap-2">

@@ -79,7 +79,7 @@ export default function AdminModals({
     <>
       {showExportModal && (
         <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 backdrop-blur-sm">
-          <div className="bg-white text-gray-900 max-w-2xl w-full p-6 sm:p-8 rounded-2xl shadow-2xl relative max-h-[90vh] flex flex-col">
+          <div className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-800 max-w-2xl w-full p-6 sm:p-8 rounded-2xl shadow-2xl relative max-h-[90vh] flex flex-col">
             <button
               onClick={onCloseExportModal}
               className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 font-bold text-lg cursor-pointer"
@@ -88,7 +88,7 @@ export default function AdminModals({
             </button>
 
             <div className="border-b border-gray-200 pb-3 mb-4">
-              <h3 className="text-lg font-bold text-[#0E1E45] flex items-center gap-2">
+              <h3 className="text-lg font-bold text-[#0E1E45] dark:text-white flex items-center gap-2">
                 <span>📊</span> Tùy Chọn Trường Dữ Liệu Xuất Excel
               </h3>
               <p className="text-xs text-gray-500 mt-1">
@@ -121,7 +121,7 @@ export default function AdminModals({
                 ⭐ Mặc định cơ bản
               </button>
               <span className="ml-auto text-gray-500 text-xs font-bold">
-                Đã chọn: <strong className="text-[#0E1E45]">{selectedExportKeys.length}</strong> /{' '}
+                Đã chọn: <strong className="text-[#0E1E45] dark:text-white">{selectedExportKeys.length}</strong> /{' '}
                 {EXPORT_COLUMNS_CONFIG.length} cột
               </span>
             </div>
@@ -187,7 +187,7 @@ export default function AdminModals({
 
       {showImportModal && (
         <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 backdrop-blur-sm">
-          <div className="bg-white text-gray-900 max-w-lg w-full p-6 sm:p-7 rounded-2xl shadow-2xl relative space-y-4">
+          <div className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-800 max-w-lg w-full p-6 sm:p-7 rounded-2xl shadow-2xl relative space-y-4">
             <button
               onClick={onCloseImportModal}
               className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 font-bold text-lg cursor-pointer"
@@ -197,7 +197,7 @@ export default function AdminModals({
 
             <div className="text-center space-y-1">
               <span className="text-3xl">📥</span>
-              <h3 className="text-base font-bold text-[#0E1E45]">Chọn Chế Độ Nạp Danh Sách Trúng Tuyển</h3>
+              <h3 className="text-base font-bold text-[#0E1E45] dark:text-white">Chọn Chế Độ Nạp Danh Sách Trúng Tuyển</h3>
               <p className="text-xs text-gray-500">
                 Tệp phát hiện: <strong className="text-gray-900 font-mono">{selectedImportFile?.name}</strong>
               </p>
@@ -248,7 +248,7 @@ export default function AdminModals({
 
       {modalType && (
         <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4 backdrop-blur-sm">
-          <div className="bg-white text-gray-900 max-w-lg w-full p-6 rounded-2xl shadow-2xl relative">
+          <div className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-800 max-w-lg w-full p-6 rounded-2xl shadow-2xl relative">
             <button
               onClick={onCloseCrudModal}
               className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 font-bold text-lg cursor-pointer"
@@ -258,7 +258,7 @@ export default function AdminModals({
 
             {(modalType === 'NGANH' || modalType === 'HAN_BHYT' || modalType === 'DT_BHYT') && (
               <form onSubmit={onSaveGenericOption} className="space-y-4">
-                <h3 className="font-bold text-base text-[#0E1E45]">
+                <h3 className="font-bold text-base text-[#0E1E45] dark:text-white">
                   {editItem ? 'Chỉnh Sửa Tùy Chọn' : 'Thêm Tùy Chọn Mới'}
                 </h3>
                 <div>
@@ -297,7 +297,7 @@ export default function AdminModals({
 
             {modalType === 'LICH' && (
               <form onSubmit={onSaveLich} className="space-y-4">
-                <h3 className="font-bold text-base text-[#0E1E45]">
+                <h3 className="font-bold text-base text-[#0E1E45] dark:text-white">
                   {editItem ? 'Chỉnh Sửa Ngày Nhập Học' : 'Thêm Ngày Nhập Học Mới'}
                 </h3>
                 <div>
@@ -333,7 +333,7 @@ export default function AdminModals({
 
             {modalType === 'COSO' && (
               <form onSubmit={onSaveCoSo} className="space-y-4">
-                <h3 className="font-bold text-base text-[#0E1E45]">Thêm Cơ Sở Ký Túc Xá</h3>
+                <h3 className="font-bold text-base text-[#0E1E45] dark:text-white">Thêm Cơ Sở Ký Túc Xá</h3>
                 <div>
                   <label className="block text-xs font-bold text-gray-700 mb-1">Tên cơ sở KTX (*):</label>
                   <input
@@ -377,7 +377,7 @@ export default function AdminModals({
 
             {modalType === 'BAC' && (
               <form onSubmit={onSaveBac} className="space-y-4">
-                <h3 className="font-bold text-base text-[#0E1E45]">Thêm Bậc Ưu Tiên Xét Duyệt</h3>
+                <h3 className="font-bold text-base text-[#0E1E45] dark:text-white">Thêm Bậc Ưu Tiên Xét Duyệt</h3>
                 <div>
                   <label className="block text-xs font-bold text-gray-700 mb-1">Tên bậc ưu tiên (*):</label>
                   <input
@@ -413,7 +413,7 @@ export default function AdminModals({
               <form onSubmit={onSaveAdminUser} className="space-y-4">
                 <div className="flex items-center gap-2">
                   <span className="text-xl">🛡️</span>
-                  <h3 className="font-bold text-base text-[#0E1E45]">Thêm Quản Trị Viên Mới</h3>
+                  <h3 className="font-bold text-base text-[#0E1E45] dark:text-white">Thêm Quản Trị Viên Mới</h3>
                 </div>
 
                 <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg text-[11px] text-blue-900 leading-relaxed">

@@ -856,8 +856,10 @@ export default function APAGAdminKTXPortal() {
 
   if (authChecking) {
     return (
-      <div className="min-h-screen bg-[#0E1E45] flex items-center justify-center p-4 font-sans">
-        <div className="text-white text-sm font-bold animate-pulse">Đang kiểm tra phiên đăng nhập...</div>
+      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex items-center justify-center p-4 font-sans">
+        <div className="text-slate-700 dark:text-slate-200 text-sm font-bold animate-pulse">
+          Đang kiểm tra phiên đăng nhập...
+        </div>
       </div>
     );
   }
@@ -877,8 +879,8 @@ export default function APAGAdminKTXPortal() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0E1E45] p-3 sm:p-6 lg:p-8 text-gray-900 font-sans">
-      <div className="max-w-[1400px] mx-auto bg-white rounded-2xl shadow-2xl overflow-hidden border border-gray-200">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 p-3 sm:p-6 text-slate-900 dark:text-slate-100 font-sans transition-colors">
+      <div className="max-w-[1400px] mx-auto bg-white dark:bg-slate-900 rounded-2xl shadow-sm overflow-hidden border border-slate-200 dark:border-slate-800">
         <AdminHeader
           mainTab={mainTab}
           setMainTab={setMainTab}

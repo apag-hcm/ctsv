@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { MainTab, SystemConfigs } from '../types';
+import ThemeToggleButton from '@/app/components/ThemeToggleButton';
 
 interface AdminHeaderProps {
   mainTab: MainTab;
@@ -41,12 +42,14 @@ export default function AdminHeader({
 }: AdminHeaderProps) {
   return (
     <>
-      <div className="p-4 sm:p-5 border-b border-gray-100 flex flex-col md:flex-row justify-between items-center gap-4 bg-white">
+      <div className="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4 bg-white dark:bg-slate-900">
         <div className="flex flex-wrap items-center gap-1.5 w-full md:w-auto">
           <button
             onClick={() => setMainTab('quanly')}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
-              mainTab === 'quanly' ? 'bg-[#0E1E45] text-white shadow-sm' : 'text-gray-600 hover:bg-gray-100'
+              mainTab === 'quanly'
+                ? 'bg-[#0E1E45] dark:bg-blue-600 text-white shadow-sm'
+                : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
             }`}
           >
             Quản lý &amp; Duyệt đơn
@@ -57,7 +60,9 @@ export default function AdminHeader({
               <button
                 onClick={() => setMainTab('caidat')}
                 className={`px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1 ${
-                  mainTab === 'caidat' ? 'bg-[#0E1E45] text-white shadow-sm' : 'text-gray-600 hover:bg-gray-100'
+                  mainTab === 'caidat'
+                    ? 'bg-[#0E1E45] dark:bg-blue-600 text-white shadow-sm'
+                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                 }`}
               >
                 <span>⚙️</span> Cài đặt &amp; Cấu hình
@@ -67,7 +72,7 @@ export default function AdminHeader({
                 className={`px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1 ${
                   mainTab === 'phanquyen'
                     ? 'bg-amber-600 text-white shadow-sm'
-                    : 'text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200'
+                    : 'text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-900/50 border border-amber-200 dark:border-amber-800'
                 }`}
               >
                 <span>🛡️</span> Phân Quyền ({adminUsersCount})
@@ -77,6 +82,7 @@ export default function AdminHeader({
         </div>
 
         <div className="flex flex-wrap items-center justify-end gap-2 w-full md:w-auto">
+          <ThemeToggleButton />
           {isSuperAdmin && (
             <button
               onClick={onTogglePortalStatus}
@@ -138,7 +144,7 @@ export default function AdminHeader({
 
           <Link
             href="/"
-            className="px-3 py-1.5 bg-gray-100 hover:bg-gray-200 text-gray-800 rounded-lg text-xs font-bold transition flex items-center gap-1"
+            className="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 rounded-lg text-xs font-bold transition flex items-center gap-1"
           >
             🏠 Về trang chủ
           </Link>

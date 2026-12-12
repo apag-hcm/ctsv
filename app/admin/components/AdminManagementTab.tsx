@@ -109,8 +109,8 @@ export default function AdminManagementTab({
       </div>
 
       {/* BỘ LỌC */}
-      <div className="bg-gray-50/80 p-3.5 rounded-2xl border border-gray-200 flex flex-wrap items-center gap-2 text-xs">
-        <span className="font-bold text-gray-600 flex items-center gap-1 pl-1">
+      <div className="bg-slate-50 dark:bg-slate-800/60 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 flex flex-wrap items-center gap-2 text-xs">
+        <span className="font-bold text-slate-600 dark:text-slate-300 flex items-center gap-1 pl-1">
           <span>📍</span> Lọc:
         </span>
 
@@ -119,13 +119,13 @@ export default function AdminManagementTab({
           placeholder="Tìm Tên, CCCD, MSSV, Mã HS..."
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
-          className="px-3 py-1.5 rounded-lg border border-gray-300 bg-white text-gray-800 text-xs focus:ring-2 focus:ring-[#0E1E45] focus:outline-none w-full sm:w-56"
+          className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 text-xs focus:ring-2 focus:ring-[#0E1E45] dark:focus:ring-blue-500 focus:outline-none w-full sm:w-56"
         />
 
         <select
           value={filterNganh}
           onChange={(e) => onFilterNganhChange(e.target.value)}
-          className="px-2.5 py-1.5 rounded-lg border border-gray-300 bg-white text-gray-700 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#0E1E45] w-full sm:w-auto"
+          className="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#0E1E45] w-full sm:w-auto"
         >
           <option value="ALL">-- Tất cả ngành --</option>
           {distinctNganh.map((ng) => (
@@ -138,7 +138,7 @@ export default function AdminManagementTab({
         <select
           value={filterKhuKtx}
           onChange={(e) => onFilterKhuKtxChange(e.target.value)}
-          className="px-2.5 py-1.5 rounded-lg border border-gray-300 bg-white text-gray-700 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#0E1E45] w-full sm:w-auto"
+          className="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#0E1E45] w-full sm:w-auto"
         >
           <option value="ALL">-- Tất cả cơ sở KTX --</option>
           {distinctKhuKtx.map((khu) => (
@@ -151,7 +151,7 @@ export default function AdminManagementTab({
         <select
           value={filterBacUuTien}
           onChange={(e) => onFilterBacUuTienChange(e.target.value)}
-          className="px-2.5 py-1.5 rounded-lg border border-gray-300 bg-white text-gray-700 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#0E1E45] w-full sm:w-auto"
+          className="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#0E1E45] w-full sm:w-auto"
         >
           <option value="ALL">-- Tất cả bậc ưu tiên --</option>
           <option value="Bậc 1">Bậc 1: Chính sách xã hội</option>
@@ -163,7 +163,7 @@ export default function AdminManagementTab({
         <select
           value={filterTrangThai}
           onChange={(e) => onFilterTrangThaiChange(e.target.value)}
-          className="px-2.5 py-1.5 rounded-lg border border-gray-300 bg-white text-gray-700 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#0E1E45] w-full sm:w-auto"
+          className="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#0E1E45] w-full sm:w-auto"
         >
           <option value="ALL">-- Tất cả trạng thái --</option>
           <option value="CHO_DUYET">Chờ duyệt</option>
@@ -177,14 +177,14 @@ export default function AdminManagementTab({
       </div>
 
       {/* BẢNG DỮ LIỆU */}
-      <div className="bg-white rounded-2xl border border-gray-200 overflow-x-auto shadow-sm">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-x-auto shadow-sm">
         {loading ? (
-          <div className="p-12 text-center text-gray-400 font-medium animate-pulse">
+          <div className="p-12 text-center text-slate-400 font-medium animate-pulse">
             Đang đồng bộ dữ liệu xét duyệt từ máy chủ Supabase...
           </div>
         ) : (
           <table className="w-full text-left text-xs">
-            <thead className="bg-gray-50 border-b border-gray-200 text-gray-600 font-bold uppercase text-[10px] tracking-wider">
+            <thead className="bg-slate-50 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold uppercase text-[10px] tracking-wider">
               <tr>
                 <th className="p-3.5 pl-4">MÃ HS</th>
                 <th className="p-3.5">HỌ TÊN / MSSV</th>
@@ -196,7 +196,7 @@ export default function AdminManagementTab({
                 <th className="p-3.5 text-center pr-4">THAO TÁC</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100 text-gray-700 font-medium">
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-200 font-medium">
               {paginatedRegs.length === 0 ? (
                 <tr>
                   <td colSpan={8} className="p-12 text-center text-gray-400">
@@ -205,20 +205,20 @@ export default function AdminManagementTab({
                 </tr>
               ) : (
                 paginatedRegs.map((r) => (
-                  <tr key={r.ma_ho_so} className="hover:bg-blue-50/40 transition items-center">
-                    <td className="p-3.5 pl-4 font-mono font-bold text-red-600 whitespace-nowrap">
+                  <tr key={r.ma_ho_so} className="hover:bg-blue-50/40 dark:hover:bg-slate-800/60 transition items-center">
+                    <td className="p-3.5 pl-4 font-mono font-bold text-red-600 dark:text-rose-400 whitespace-nowrap">
                       {r.ma_ho_so}
                     </td>
                     <td className="p-3.5">
-                      <div className="font-bold text-gray-900 uppercase">{r.ho_ten}</div>
-                      <div className="text-[10px] text-gray-400 font-mono mt-0.5">
+                      <div className="font-bold text-slate-900 dark:text-white uppercase">{r.ho_ten}</div>
+                      <div className="text-[10px] text-slate-400 font-mono mt-0.5">
                         MSSV: {r.ma_sv} • CCCD: {r.cccd}
                       </div>
                     </td>
-                    <td className="p-3.5 text-gray-800">{r.nganh_hoc}</td>
-                    <td className="p-3.5 font-bold text-gray-900">{r.diem_xet_tuyen}</td>
+                    <td className="p-3.5 text-slate-800 dark:text-slate-200">{r.nganh_hoc}</td>
+                    <td className="p-3.5 font-bold text-slate-900 dark:text-white">{r.diem_xet_tuyen}</td>
                     <td className="p-3.5 max-w-xs">
-                      <div className="text-xs text-gray-800 font-semibold">{r.bac_uu_tien}</div>
+                      <div className="text-xs text-slate-800 dark:text-slate-200 font-semibold">{r.bac_uu_tien}</div>
                       {r.minh_chung_url && (
                         <a
                           href={r.minh_chung_url}

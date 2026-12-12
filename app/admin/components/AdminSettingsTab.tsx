@@ -52,9 +52,9 @@ function GenericOptionSection({
   onDelete,
 }: GenericSectionProps) {
   return (
-    <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-4">
+    <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
       <div className="flex justify-between items-center">
-        <h3 className="font-bold text-gray-900 text-sm flex items-center gap-2">
+        <h3 className="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-2">
           <span>{icon}</span> {title} ({items.length})
         </h3>
         <button
@@ -67,14 +67,14 @@ function GenericOptionSection({
 
       <div className="border border-gray-200 rounded-xl overflow-x-auto">
         <table className="w-full text-left text-xs">
-          <thead className="bg-gray-50 border-b text-gray-600 font-bold">
+          <thead className="bg-slate-50 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold">
             <tr>
               <th className="p-3 w-16 text-center">STT</th>
               <th className="p-3">{columnHeader}</th>
               <th className="p-3 text-right w-32">Thao Tác</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-100">
+          <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
             {items.map((item, idx) => (
               <tr key={item.id} className="hover:bg-gray-50/80">
                 <td className="p-3 text-center font-mono font-bold text-gray-500">
@@ -125,7 +125,7 @@ export default function AdminSettingsTab({
   onDeleteBac,
 }: AdminSettingsTabProps) {
   return (
-    <div className="p-4 sm:p-8 space-y-8 bg-gray-50/50">
+    <div className="p-4 sm:p-8 space-y-8 bg-slate-50/50 dark:bg-slate-950/40">
       <GenericOptionSection
         icon="🎓"
         title="Quản lý Danh mục Ngành Trúng Tuyển"
@@ -168,9 +168,9 @@ export default function AdminSettingsTab({
         onDelete={onDeleteGenericOption}
       />
 
-      <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-4">
+      <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
         <div className="flex justify-between items-center">
-          <h3 className="font-bold text-gray-900 text-sm flex items-center gap-2">
+          <h3 className="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-2">
             <span>📅</span> Quản lý Lịch Nhập Học Theo Ngày
           </h3>
           <button
@@ -183,14 +183,14 @@ export default function AdminSettingsTab({
 
         <div className="border border-gray-200 rounded-xl overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-gray-50 border-b text-gray-600 font-bold">
+            <thead className="bg-slate-50 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold">
               <tr>
                 <th className="p-3.5 w-40">Tiêu Đề / Ngày</th>
                 <th className="p-3.5">Danh Sách Ngành Học Lịch Nhập Học</th>
                 <th className="p-3.5 text-right w-32">Thao Tác</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {lichNhapHocList.map((item) => (
                 <tr key={item.id} className="hover:bg-gray-50/80">
                   <td className="p-3.5 font-bold text-amber-700">{item.tieu_de_ngay}</td>
@@ -216,9 +216,9 @@ export default function AdminSettingsTab({
         </div>
       </div>
 
-      <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-4">
+      <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
         <div className="flex justify-between items-center">
-          <h3 className="font-bold text-gray-900 text-sm flex items-center gap-2">
+          <h3 className="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-2">
             <span>🏢</span> Quản lý Tòa nhà &amp; Cơ sở Ký túc xá
           </h3>
           <button
@@ -231,7 +231,7 @@ export default function AdminSettingsTab({
 
         <div className="border border-gray-200 rounded-xl overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-gray-50 border-b text-gray-600 font-bold">
+            <thead className="bg-slate-50 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold">
               <tr>
                 <th className="p-3.5">Tên Cơ Sở KTX</th>
                 <th className="p-3.5">Định Mức Giá</th>
@@ -239,10 +239,10 @@ export default function AdminSettingsTab({
                 <th className="p-3.5 text-right w-24">Thao Tác</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {coSoKtxList.map((item) => (
                 <tr key={item.id_toa_nha} className="hover:bg-gray-50/80">
-                  <td className="p-3.5 font-bold text-gray-900">{item.ten_toa_nha}</td>
+                  <td className="p-3.5 font-bold text-slate-900 dark:text-white">{item.ten_toa_nha}</td>
                   <td className="p-3.5 font-bold text-amber-700">{item.loai_phong}</td>
                   <td className="p-3.5 font-bold text-blue-900">{item.tong_so_giuong} chỗ</td>
                   <td className="p-3.5 text-right">
@@ -260,9 +260,9 @@ export default function AdminSettingsTab({
         </div>
       </div>
 
-      <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-4">
+      <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
         <div className="flex justify-between items-center">
-          <h3 className="font-bold text-gray-900 text-sm flex items-center gap-2">
+          <h3 className="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-2">
             <span>💎</span> Quản lý Bậc Ưu Tiên Xét Duyệt
           </h3>
           <button
@@ -275,14 +275,14 @@ export default function AdminSettingsTab({
 
         <div className="border border-gray-200 rounded-xl overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-gray-50 border-b text-gray-600 font-bold">
+            <thead className="bg-slate-50 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold">
               <tr>
                 <th className="p-3.5 w-64">Tên Bậc Ưu Tiên</th>
                 <th className="p-3.5">Mô Tả Tiêu Chí Xét Duyệt</th>
                 <th className="p-3.5 text-right w-24">Thao Tác</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {bacUuTienList.map((item) => (
                 <tr key={item.id} className="hover:bg-gray-50/80">
                   <td className="p-3.5 font-bold text-blue-900">{item.ten_bac}</td>
@@ -302,8 +302,8 @@ export default function AdminSettingsTab({
         </div>
       </div>
 
-      <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-5">
-        <h3 className="font-bold text-gray-900 text-sm flex items-center gap-2">
+      <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+        <h3 className="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-2">
           <span>⚙️</span> Cấu hình Năm Học, Trạng Thái Cổng &amp; Hotline
         </h3>
 

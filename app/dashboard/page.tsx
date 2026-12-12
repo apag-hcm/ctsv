@@ -3,6 +3,8 @@
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { supabase } from '@/utils/supabase/client';
+import Header from '../components/Header';
+import Footer from '../components/Footer';
 
 export default function StudentDashboardPage() {
   const router = useRouter();
@@ -11,6 +13,7 @@ export default function StudentDashboardPage() {
   const [submitting, setSubmitting] = useState(false);
   const [studentCccd, setStudentCccd] = useState<string>('');
   const [existingKtxStatus, setExistingKtxStatus] = useState<string | null>(null);
+  const [existingKtxReason, setExistingKtxReason] = useState<string | null>(null);
 
   // Danh mục CSDL
   const [danhSachQuocTich, setDanhSachQuocTich] = useState<any[]>([]);
@@ -146,6 +149,7 @@ export default function StudentDashboardPage() {
         da_kham_sk_kh228: b.da_kham_sk_kh228 || prev.da_kham_sk_kh228,
       }));
       setExistingKtxStatus(k.trang_thai_duyet || null);
+      setExistingKtxReason(k.ly_do_tu_choi || null);
     } catch (err) {
       console.error('Lỗi khởi tạo hồ sơ:', err);
     } finally {
@@ -275,9 +279,9 @@ export default function StudentDashboardPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#0E1E45] flex items-center justify-center p-4">
-        <div className="text-white text-center space-y-3 font-sans">
-          <div className="w-10 h-10 border-4 border-amber-400 border-t-transparent rounded-full animate-spin mx-auto"></div>
+      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex items-center justify-center p-4">
+        <div className="text-slate-700 dark:text-slate-200 text-center space-y-3 font-sans">
+          <div className="w-9 h-9 border-4 border-[#0E1E45] dark:border-amber-400 border-t-transparent rounded-full animate-spin mx-auto"></div>
           <p className="text-xs font-bold uppercase tracking-wider">Đang tải hồ sơ tân sinh viên...</p>
         </div>
       </div>
@@ -285,53 +289,66 @@ export default function StudentDashboardPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 p-3 sm:p-6 lg:p-8 text-gray-900 font-sans">
-      <div className="max-w-5xl mx-auto bg-white rounded-3xl shadow-xl overflow-hidden border border-gray-200">
-        
-        {/* HEADER DASHBOARD */}
-        <div className="bg-gradient-to-r from-[#0E1E45] via-[#162758] to-[#0E1E45] text-white p-5 sm:p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-          <div className="space-y-1">
-            <div className="inline-block px-2.5 py-0.5 rounded-full bg-amber-400 text-[#0E1E45] text-[10px] font-black uppercase tracking-wider">
-              Bảng Điều Khiển Sinh Viên
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col font-sans transition-colors">
+      <Header
+        isLoggedIn
+        studentName={formData.ho_ten}
+        studentCccd={studentCccd}
+        onPrint={() => window.print()}
+        onLogout={handleLogout}
+      />
+
+      <main className="max-w-5xl w-full mx-auto p-4 sm:p-6 flex-1">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm overflow-hidden border border-slate-200 dark:border-slate-800">
+          {/* TIÊU ĐỀ HỒ SƠ */}
+          <div className="p-5 sm:p-6 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+            <div className="space-y-1">
+              <span className="inline-block px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950 text-[#0E1E45] dark:text-blue-300 border border-blue-200 dark:border-blue-800 text-[10px] font-bold uppercase">
+                Hồ sơ Tân sinh viên
+              </span>
+              <h1 className="text-base sm:text-xl font-bold text-slate-900 dark:text-white uppercase">
+                Hoàn thiện Hồ sơ Nhập học, BHYT &amp; Ký túc xá
+              </h1>
+              <p className="text-xs text-slate-500 dark:text-slate-400 font-mono">
+                <strong className="text-slate-800 dark:text-slate-200 uppercase">{formData.ho_ten}</strong> • CCCD: {studentCccd}
+              </p>
             </div>
-            <h1 className="text-base sm:text-xl font-black tracking-tight uppercase">
-              HỒ SƠ NHẬP HỌC & ĐĂNG KÝ BHYT / KTX
-            </h1>
-            <p className="text-xs text-gray-300 font-mono">
-              Xin chào: <strong className="text-white uppercase">{formData.ho_ten}</strong> • CCCD: <span className="text-amber-300">{studentCccd}</span>
-            </p>
+
+            {existingKtxStatus && (
+              <div
+                className={`px-3.5 py-2 rounded-xl text-xs font-bold border ${
+                  existingKtxStatus === 'DA_DUYET'
+                    ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
+                    : existingKtxStatus === 'TU_CHOI'
+                    ? 'bg-red-50 dark:bg-red-950/40 text-red-800 dark:text-red-300 border-red-200 dark:border-red-800'
+                    : 'bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800'
+                }`}
+              >
+                KTX:{' '}
+                {existingKtxStatus === 'DA_DUYET'
+                  ? '✓ Đã duyệt'
+                  : existingKtxStatus === 'TU_CHOI'
+                  ? '✕ Từ chối'
+                  : '⏳ Đang chờ duyệt'}
+                {existingKtxReason && (
+                  <div className="text-[11px] font-normal mt-0.5">Lý do: {existingKtxReason}</div>
+                )}
+              </div>
+            )}
           </div>
 
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => window.print()}
-              type="button"
-              className="px-3.5 py-2 bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl text-xs font-bold text-white transition flex items-center gap-1.5 cursor-pointer shadow-sm"
-            >
-              <span>🖨️</span> In hồ sơ
-            </button>
-            <button
-              onClick={handleLogout}
-              type="button"
-              className="px-3.5 py-2 bg-red-600 hover:bg-red-700 rounded-xl text-xs font-bold text-white transition flex items-center gap-1 cursor-pointer shadow-sm"
-            >
-              <span>Thoát</span> ✕
-            </button>
-          </div>
-        </div>
-
-        {/* NỘI DUNG BIỂU MẪU */}
-        <form onSubmit={handleSubmit} className="p-5 sm:p-8 space-y-8 text-xs">
+          {/* NỘI DUNG BIỂU MẪU */}
+          <form onSubmit={handleSubmit} className="p-5 sm:p-6 space-y-8 text-xs">
           
           {/* MỤC 1: THÔNG TIN CÁ NHÂN */}
           <div className="space-y-4">
-            <div className="font-extrabold text-sm uppercase tracking-wider text-[#0E1E45] border-b pb-2 flex items-center gap-2">
+            <div className="font-bold text-sm uppercase tracking-wider text-[#0E1E45] dark:text-slate-100 border-b border-slate-200 dark:border-slate-800 pb-2 flex items-center gap-2">
               <span>👤</span> 1. THÔNG TIN ĐỊNH DANH CÁ NHÂN
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
               <div>
-                <label className="block font-bold text-gray-700 mb-1">Số CCCD / Số ĐDCN (*):</label>
+                <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Số CCCD / Số ĐDCN (*):</label>
                 <input
                   type="text"
                   value={formData.cccd}
@@ -341,33 +358,33 @@ export default function StudentDashboardPage() {
               </div>
 
               <div>
-                <label className="block font-bold text-gray-700 mb-1">Họ và Tên (*):</label>
+                <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Họ và Tên (*):</label>
                 <input
                   type="text"
                   value={formData.ho_ten}
                   onChange={(e) => setFormData({ ...formData, ho_ten: e.target.value })}
                   required
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0E1E45] font-bold text-gray-900 uppercase"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-[#0E1E45] font-bold text-gray-900 uppercase"
                 />
               </div>
 
               <div>
-                <label className="block font-bold text-gray-700 mb-1">Ngày sinh (*):</label>
+                <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Ngày sinh (*):</label>
                 <input
                   type="date"
                   value={formData.ngay_sinh}
                   onChange={(e) => setFormData({ ...formData, ngay_sinh: e.target.value })}
                   required
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0E1E45] font-semibold text-gray-900"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-[#0E1E45] font-semibold text-gray-900"
                 />
               </div>
 
               <div>
-                <label className="block font-bold text-gray-700 mb-1">Giới tính (*):</label>
+                <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Giới tính (*):</label>
                 <select
                   value={formData.gioi_tinh}
                   onChange={(e) => setFormData({ ...formData, gioi_tinh: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0E1E45] font-semibold text-gray-900"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-[#0E1E45] font-semibold text-gray-900"
                 >
                   <option value="Nam">Nam</option>
                   <option value="Nữ">Nữ</option>
@@ -375,11 +392,11 @@ export default function StudentDashboardPage() {
               </div>
 
               <div>
-                <label className="block font-bold text-gray-700 mb-1">Quốc tịch (*):</label>
+                <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Quốc tịch (*):</label>
                 <select
                   value={formData.quoc_tich}
                   onChange={(e) => setFormData({ ...formData, quoc_tich: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0E1E45] font-semibold text-gray-900"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-[#0E1E45] font-semibold text-gray-900"
                 >
                   {danhSachQuocTich.map((q: any) => (
                     <option key={q.id || q.ten_quoc_gia} value={q.ten_quoc_gia}>
@@ -390,11 +407,11 @@ export default function StudentDashboardPage() {
               </div>
 
               <div>
-                <label className="block font-bold text-gray-700 mb-1">Dân tộc (*):</label>
+                <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Dân tộc (*):</label>
                 <select
                   value={formData.dan_toc}
                   onChange={(e) => setFormData({ ...formData, dan_toc: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0E1E45] font-semibold text-gray-900"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-[#0E1E45] font-semibold text-gray-900"
                 >
                   {danhSachDanToc.map((d: any) => (
                     <option key={d.id || d.ten_dan_toc} value={d.ten_dan_toc}>
@@ -405,50 +422,50 @@ export default function StudentDashboardPage() {
               </div>
 
               <div>
-                <label className="block font-bold text-gray-700 mb-1">Số điện thoại cá nhân (*):</label>
+                <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Số điện thoại cá nhân (*):</label>
                 <input
                   type="text"
                   value={formData.sdt_ca_nhan}
                   onChange={(e) => setFormData({ ...formData, sdt_ca_nhan: e.target.value })}
                   placeholder="090..."
                   required
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0E1E45] font-semibold text-gray-900"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-[#0E1E45] font-semibold text-gray-900"
                 />
               </div>
 
               <div>
-                <label className="block font-bold text-gray-700 mb-1">Số điện thoại gia đình (*):</label>
+                <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Số điện thoại gia đình (*):</label>
                 <input
                   type="text"
                   value={formData.sdt_gia_dinh}
                   onChange={(e) => setFormData({ ...formData, sdt_gia_dinh: e.target.value })}
                   placeholder="091..."
                   required
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0E1E45] font-semibold text-gray-900"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-[#0E1E45] font-semibold text-gray-900"
                 />
               </div>
 
               <div>
-                <label className="block font-bold text-gray-700 mb-1">Email sinh viên (*):</label>
+                <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Email sinh viên (*):</label>
                 <input
                   type="email"
                   value={formData.email_sv}
                   onChange={(e) => setFormData({ ...formData, email_sv: e.target.value })}
                   placeholder="sinhvien@gmail.com"
                   required
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0E1E45] font-semibold text-gray-900"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-[#0E1E45] font-semibold text-gray-900"
                 />
               </div>
 
               <div className="sm:col-span-2 md:col-span-3">
-                <label className="block font-bold text-gray-700 mb-1">Hộ khẩu thường trú (*):</label>
+                <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Hộ khẩu thường trú (*):</label>
                 <input
                   type="text"
                   value={formData.ho_khau_thuong_tru}
                   onChange={(e) => setFormData({ ...formData, ho_khau_thuong_tru: e.target.value })}
                   placeholder="Số nhà, đường, xã/phường, quận/huyện, tỉnh/thành phố..."
                   required
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0E1E45] font-semibold text-gray-900"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-[#0E1E45] font-semibold text-gray-900"
                 />
               </div>
             </div>
@@ -456,28 +473,28 @@ export default function StudentDashboardPage() {
 
           {/* MỤC 2: KHỐI BẢO HIỂM Y TẾ (BHYT) & ĐĂNG KÝ BỆNH VIỆN KCB BAN ĐẦU */}
           <div className="space-y-4">
-            <div className="font-extrabold text-sm uppercase tracking-wider text-[#0E1E45] border-b pb-2 flex items-center gap-2">
+            <div className="font-bold text-sm uppercase tracking-wider text-[#0E1E45] dark:text-slate-100 border-b border-slate-200 dark:border-slate-800 pb-2 flex items-center gap-2">
               <span>🏥</span> 2. KÊ KHAI BẢO HIỂM Y TẾ (BHYT) & NƠI KHÁM CHỮA BỆNH BAN ĐẦU
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
-                <label className="block font-bold text-gray-700 mb-1">Mã số thẻ BHYT (nếu có):</label>
+                <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Mã số thẻ BHYT (nếu có):</label>
                 <input
                   type="text"
                   value={formData.ma_the_bhyt}
                   onChange={(e) => setFormData({ ...formData, ma_the_bhyt: e.target.value })}
                   placeholder="10 hoặc 15 ký tự số..."
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0E1E45] font-mono font-semibold text-gray-900"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-[#0E1E45] font-mono font-semibold text-gray-900"
                 />
               </div>
 
               <div>
-                <label className="block font-bold text-gray-700 mb-1">Thời hạn thẻ BHYT (*):</label>
+                <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Thời hạn thẻ BHYT (*):</label>
                 <select
                   value={formData.han_su_dung_bhyt}
                   onChange={(e) => setFormData({ ...formData, han_su_dung_bhyt: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0E1E45] font-semibold text-gray-900"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-[#0E1E45] font-semibold text-gray-900"
                 >
                   {danhSachHanBhyt.map((h: any) => (
                     <option key={h.id} value={h.ten_han}>
@@ -488,11 +505,11 @@ export default function StudentDashboardPage() {
               </div>
 
               <div>
-                <label className="block font-bold text-gray-700 mb-1">Đối tượng tham gia BHYT (*):</label>
+                <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Đối tượng tham gia BHYT (*):</label>
                 <select
                   value={formData.doi_tuong_bhyt}
                   onChange={(e) => setFormData({ ...formData, doi_tuong_bhyt: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0E1E45] font-semibold text-gray-900"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-[#0E1E45] font-semibold text-gray-900"
                 >
                   {danhSachDoiTuongBhyt.map((d: any) => (
                     <option key={d.id} value={d.ten_doi_tuong}>
@@ -504,15 +521,15 @@ export default function StudentDashboardPage() {
             </div>
 
             {/* KHỐI ĐĂNG KÝ NƠI KCB BAN ĐẦU - TRUY VẤN ĐỘNG TỪ BẢNG danh_muc_cskcb */}
-            <div className="p-4 sm:p-5 bg-blue-50/50 rounded-2xl border border-blue-200 space-y-4">
-              <div className="font-extrabold text-xs uppercase tracking-wider text-[#0E1E45] flex items-center gap-1.5">
+            <div className="p-4 sm:p-5 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-4">
+              <div className="font-bold text-xs uppercase tracking-wider text-[#0E1E45] dark:text-slate-100 flex items-center gap-1.5">
                 <span>📍</span> NƠI ĐĂNG KÝ KHÁM CHỮA BỆNH BAN ĐẦU (THEO CSDL BẢO HIỂM XÃ HỘI) <span className="text-red-500">*</span>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* 1. TỈNH / THÀNH PHỐ */}
                 <div>
-                  <label className="block font-bold text-gray-800 mb-1.5">
+                  <label className="block font-bold text-slate-800 dark:text-slate-200 mb-1.5">
                     Tỉnh / Thành phố KCB (*):
                   </label>
                   <select
@@ -528,7 +545,7 @@ export default function StudentDashboardPage() {
                       });
                     }}
                     required
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0E1E45] bg-white font-bold text-xs text-gray-900 cursor-pointer shadow-sm"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-[#0E1E45] bg-white font-bold text-xs text-gray-900 cursor-pointer shadow-sm"
                   >
                     <option value="">-- Chọn Tỉnh / Thành phố --</option>
                     {danhSachTinhKcb.map((t: any) => (
@@ -542,7 +559,7 @@ export default function StudentDashboardPage() {
                 {/* 2. BỆNH VIỆN NHẬN KCB BAN ĐẦU */}
                 <div>
                   <div className="flex justify-between items-center mb-1.5">
-                    <label className="font-bold text-gray-800">
+                    <label className="font-bold text-slate-800 dark:text-slate-200">
                       Bệnh viện nhận KCB ban đầu (*):
                     </label>
                     {loadingBenhVien && (
@@ -566,7 +583,7 @@ export default function StudentDashboardPage() {
                         : 'Gõ hoặc chọn tên bệnh viện KCB...'
                     }
                     required
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0E1E45] bg-white font-bold text-xs text-gray-900 disabled:bg-gray-100 shadow-sm"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-[#0E1E45] bg-white font-bold text-xs text-gray-900 disabled:bg-gray-100 shadow-sm"
                   />
 
                   {/* DANH SÁCH GỢI Ý TỰ ĐỘNG THEO TỈNH */}
@@ -601,20 +618,20 @@ export default function StudentDashboardPage() {
                   onChange={(e) => setFormData({ ...formData, co_tam_tru_hcm: e.target.checked })}
                   className="w-4 h-4 text-blue-600 rounded"
                 />
-                <label htmlFor="tamTruCheck" className="font-bold text-gray-800 cursor-pointer">
+                <label htmlFor="tamTruCheck" className="font-bold text-slate-800 dark:text-slate-200 cursor-pointer">
                   Đã có đăng ký tạm trú tại TP. Hồ Chí Minh trên VNeID
                 </label>
               </div>
 
               {formData.co_tam_tru_hcm && (
                 <div>
-                  <label className="block font-bold text-gray-700 mb-1">Địa chỉ tạm trú trên VNeID:</label>
+                  <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Địa chỉ tạm trú trên VNeID:</label>
                   <input
                     type="text"
                     value={formData.dia_chi_tam_tru_vneid}
                     onChange={(e) => setFormData({ ...formData, dia_chi_tam_tru_vneid: e.target.value })}
                     placeholder="Địa chỉ ghi nhận trên ứng dụng VNeID..."
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 font-semibold"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 dark:text-slate-100 font-semibold"
                   />
                 </div>
               )}
@@ -623,11 +640,11 @@ export default function StudentDashboardPage() {
 
           {/* MỤC 3: ĐĂNG KÝ XÉT DUYỆT KÝ TÚC XÁ (KTX) */}
           <div className="space-y-4">
-            <div className="font-extrabold text-sm uppercase tracking-wider text-[#0E1E45] border-b pb-2 flex items-center justify-between">
+            <div className="font-bold text-sm uppercase tracking-wider text-[#0E1E45] dark:text-slate-100 border-b border-slate-200 dark:border-slate-800 pb-2 flex flex-wrap items-center justify-between gap-2">
               <span className="flex items-center gap-2">
                 <span>🏢</span> 3. NGUYỆN VỌNG ĐĂNG KÝ LƯU TRÚ KÝ TÚC XÁ
               </span>
-              <label className="flex items-center gap-2 cursor-pointer font-bold text-xs text-blue-900">
+              <label className="flex items-center gap-2 cursor-pointer font-bold text-xs text-blue-700 dark:text-blue-400">
                 <input
                   type="checkbox"
                   checked={formData.dang_ky_ktx}
@@ -641,11 +658,11 @@ export default function StudentDashboardPage() {
             {formData.dang_ky_ktx ? (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-bold text-gray-700 mb-1">Cơ sở Ký túc xá đăng ký (*):</label>
+                  <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Cơ sở Ký túc xá đăng ký (*):</label>
                   <select
                     value={formData.khu_ktx_dang_ky}
                     onChange={(e) => setFormData({ ...formData, khu_ktx_dang_ky: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 font-semibold text-gray-900"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 dark:text-slate-100 font-semibold text-gray-900"
                   >
                     {danhSachCoSoKtx.map((c: any) => (
                       <option key={c.id_toa_nha || c.id} value={c.ten_toa_nha}>
@@ -656,11 +673,11 @@ export default function StudentDashboardPage() {
                 </div>
 
                 <div>
-                  <label className="block font-bold text-gray-700 mb-1">Bậc ưu tiên xét duyệt (*):</label>
+                  <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Bậc ưu tiên xét duyệt (*):</label>
                   <select
                     value={formData.bac_uu_tien}
                     onChange={(e) => setFormData({ ...formData, bac_uu_tien: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 font-semibold text-gray-900"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 dark:text-slate-100 font-semibold text-gray-900"
                   >
                     {danhSachBacUuTien.map((b: any) => (
                       <option key={b.id} value={b.ten_bac}>
@@ -692,7 +709,10 @@ export default function StudentDashboardPage() {
           </div>
 
         </form>
-      </div>
+        </div>
+      </main>
+
+      <Footer />
     </div>
   );
 }
