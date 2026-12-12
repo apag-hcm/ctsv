@@ -59,15 +59,16 @@ export default function AdminLoginForm({
 
           <div>
             <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
-              Mật khẩu quản trị (*):
+              Mã PIN quản trị (*):
             </label>
             <input
               type="password"
+              inputMode="numeric"
               value={loginPassword}
               onChange={(e) => onPasswordChange(e.target.value)}
-              placeholder="••••••••"
+              placeholder="Nhập mã PIN (6–8 số)"
               required
-              className="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-[#0E1E45] dark:focus:ring-blue-500 focus:outline-none font-mono"
+              className="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-[#0E1E45] dark:focus:ring-blue-500 focus:outline-none font-mono tracking-widest"
             />
           </div>
 

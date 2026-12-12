@@ -427,9 +427,8 @@ export default function AdminModals({
                   <h3 className="font-bold text-base text-[#0E1E45] dark:text-white">Thêm Quản Trị Viên Mới</h3>
                 </div>
 
-                <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg text-[11px] text-blue-900 leading-relaxed">
-                  Lưu ý: Sau khi cấp quyền tại đây, hãy tạo tài khoản tương ứng với Email này trong{' '}
-                  <strong>Supabase Dashboard → Authentication → Users</strong> để cán bộ đăng nhập.
+                <div className="p-3 bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900 rounded-lg text-[11px] text-blue-900 dark:text-blue-200 leading-relaxed">
+                  <strong>Mã PIN (6–8 số)</strong> chính là mật khẩu đăng nhập Cổng Quản trị của cán bộ này.
                 </div>
 
                 <div>
@@ -472,18 +471,20 @@ export default function AdminModals({
 
                 <div>
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                    Mã PIN bảo mật (tùy chọn, 4–8 số):
+                    Mã PIN đăng nhập (6–8 chữ số) (*):
                   </label>
                   <input
                     type="text"
                     inputMode="numeric"
+                    minLength={6}
                     maxLength={8}
+                    required
                     placeholder="VD: 123456"
                     value={formAdminUser.pin_code}
                     onChange={(e) =>
                       onChangeFormAdminUser({ ...formAdminUser, pin_code: e.target.value.replace(/\D/g, '') })
                     }
-                    className="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-lg text-xs font-mono"
+                    className="w-full px-3 py-2 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-lg text-xs font-mono tracking-widest"
                   />
                 </div>
 
@@ -515,15 +516,15 @@ export default function AdminModals({
 
                 <div>
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                    Mã PIN mới (4–8 chữ số) (*):
+                    Mã PIN mới — dùng làm mật khẩu đăng nhập (6–8 chữ số) (*):
                   </label>
                   <input
                     type="text"
                     inputMode="numeric"
-                    minLength={4}
+                    minLength={6}
                     maxLength={8}
                     required
-                    placeholder="Nhập 4–8 chữ số..."
+                    placeholder="Nhập 6–8 chữ số..."
                     value={formAdminPin.pin_code}
                     onChange={(e) =>
                       onChangeFormAdminPin({ ...formAdminPin, pin_code: e.target.value.replace(/\D/g, '') })

@@ -347,7 +347,7 @@ export default function APAGAdminKTXPortal() {
       });
 
       if (authError) {
-        setLoginError('Email hoặc Mật khẩu quản trị không chính xác!');
+        setLoginError('Email hoặc Mã PIN quản trị không chính xác!');
         return;
       }
 
@@ -797,11 +797,32 @@ export default function APAGAdminKTXPortal() {
     }
   };
 
+  const syncAuthPin = async (action: 'SET_PIN' | 'CLEAR_PIN', email: string, pinCode?: string) => {
+    const {
+      data: { session },
+    } = await supabase.auth.getSession();
+    if (!session?.access_token) return { synced: false };
+
+    const res = await fetch('/api/admin/sync-auth-pin', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${session.access_token}`,
+      },
+      body: JSON.stringify({ action, email, pin_code: pinCode }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(data?.error || 'Không thể đồng bộ mật khẩu Supabase Auth');
+    }
+    return data;
+  };
+
   const handleSaveAdminUser = async (e: React.FormEvent) => {
     e.preventDefault();
     const pinClean = formAdminUser.pin_code.trim();
-    if (pinClean && !/^\d{4,8}$/.test(pinClean)) {
-      alert('Mã PIN phải gồm 4 đến 8 chữ số!');
+    if (!/^\d{6,8}$/.test(pinClean)) {
+      alert('Mã PIN phải gồm 6 đến 8 chữ số (dùng làm mật khẩu đăng nhập)!');
       return;
     }
 
@@ -813,16 +834,23 @@ export default function APAGAdminKTXPortal() {
           email: emailClean,
           ho_ten: formAdminUser.ho_ten.trim(),
           role_khoa: formAdminUser.role_khoa,
-          pin_code: pinClean || null,
+          pin_code: pinClean,
           is_active: true,
           is_deleted: false,
         },
       ]);
 
       if (error) throw error;
-      alert(
-        '🎉 Đã thêm phân quyền quản trị viên! Hãy đảm bảo email này đã được tạo trong Supabase Dashboard → Authentication → Users.'
-      );
+
+      const syncRes = await syncAuthPin('SET_PIN', emailClean, pinClean);
+      if (syncRes?.needsServiceKey) {
+        alert(
+          '✅ Đã thêm quản trị viên và lưu mã PIN.\n⚠️ Chưa cấu hình SUPABASE_SERVICE_ROLE_KEY nên cần tạo mật khẩu tương ứng trong Supabase Authentication.'
+        );
+      } else {
+        alert('🎉 Đã thêm quản trị viên và đồng bộ mã PIN đăng nhập thành công!');
+      }
+
       setModalType(null);
       setFormAdminUser({ ho_ten: '', email: '', role_khoa: 'QUAN_LY_KTX', pin_code: '' });
       loadAllData();
@@ -836,8 +864,8 @@ export default function APAGAdminKTXPortal() {
   const handleSaveAdminPin = async (e: React.FormEvent) => {
     e.preventDefault();
     const pinClean = formAdminPin.pin_code.trim();
-    if (!/^\d{4,8}$/.test(pinClean)) {
-      alert('Mã PIN phải gồm 4 đến 8 chữ số!');
+    if (!/^\d{6,8}$/.test(pinClean)) {
+      alert('Mã PIN phải gồm 6 đến 8 chữ số (dùng làm mật khẩu đăng nhập)!');
       return;
     }
     try {
@@ -847,6 +875,16 @@ export default function APAGAdminKTXPortal() {
         .update({ pin_code: pinClean })
         .eq('admin_id', formAdminPin.admin_id);
       if (error) throw error;
+
+      const syncRes = await syncAuthPin('SET_PIN', formAdminPin.email, pinClean);
+      if (syncRes?.needsServiceKey) {
+        alert(
+          '✅ Đã cập nhật mã PIN trong bảng phân quyền.\n⚠️ Chưa có SUPABASE_SERVICE_ROLE_KEY để tự động đổi mật khẩu trên Supabase Auth.'
+        );
+      } else {
+        alert('🎉 Đã cập nhật mã PIN và đồng bộ mật khẩu đăng nhập thành công!');
+      }
+
       setModalType(null);
       loadAllData();
     } catch (err: any) {
@@ -857,7 +895,7 @@ export default function APAGAdminKTXPortal() {
   };
 
   const handleDeleteAdminPin = async (adminId: string, email: string) => {
-    if (!confirm(`Xác nhận xóa mã PIN của tài khoản ${email}?`)) return;
+    if (!confirm(`Xác nhận xóa mã PIN (khóa mật khẩu đăng nhập) của tài khoản ${email}?`)) return;
     try {
       setActionLoading(true);
       const { error } = await supabase
@@ -865,6 +903,8 @@ export default function APAGAdminKTXPortal() {
         .update({ pin_code: null })
         .eq('admin_id', adminId);
       if (error) throw error;
+
+      await syncAuthPin('CLEAR_PIN', email);
       loadAllData();
     } catch (err: any) {
       alert('Lỗi xóa mã PIN: ' + err.message);
