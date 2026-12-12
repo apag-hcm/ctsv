@@ -176,8 +176,117 @@ export default function AdminManagementTab({
         </div>
       </div>
 
-      {/* BẢNG DỮ LIỆU */}
-      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-x-auto shadow-sm">
+      {/* BẢNG DỮ LIỆU (Desktop) & THẺ (Mobile) */}
+      <div className="md:hidden space-y-3">
+        {loading ? (
+          <div className="p-8 text-center text-slate-400 font-medium animate-pulse bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+            Đang đồng bộ dữ liệu xét duyệt từ máy chủ Supabase...
+          </div>
+        ) : paginatedRegs.length === 0 ? (
+          <div className="p-8 text-center text-slate-400 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+            Không tìm thấy hồ sơ đăng ký KTX nào theo tiêu chí lọc.
+          </div>
+        ) : (
+          paginatedRegs.map((r) => (
+            <div
+              key={r.ma_ho_so}
+              className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2.5 text-xs"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono font-bold text-[#8B0000] dark:text-rose-400">{r.ma_ho_so}</span>
+                <span
+                  className={`px-2.5 py-1 rounded-full text-[10px] font-bold ${
+                    r.trang_thai_duyet === 'DA_DUYET'
+                      ? 'bg-emerald-100 text-emerald-800'
+                      : r.trang_thai_duyet === 'TU_CHOI'
+                      ? 'bg-red-100 text-red-800'
+                      : 'bg-amber-100 text-amber-700'
+                  }`}
+                >
+                  {r.trang_thai_duyet === 'DA_DUYET'
+                    ? 'Đã duyệt'
+                    : r.trang_thai_duyet === 'TU_CHOI'
+                    ? 'Từ chối'
+                    : 'Chờ duyệt'}
+                </span>
+              </div>
+
+              <div>
+                <div className="font-bold text-sm text-slate-900 dark:text-white uppercase">{r.ho_ten}</div>
+                <div className="text-[11px] text-slate-500 dark:text-slate-400 font-mono">
+                  MSSV: {r.ma_sv} • CCCD: {r.cccd}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-1.5 text-[11px] text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/60 p-2.5 rounded-xl">
+                <div><strong>Ngành:</strong> {r.nganh_hoc}</div>
+                <div><strong>Điểm:</strong> {r.diem_xet_tuyen}</div>
+                <div className="col-span-2"><strong>Ưu tiên:</strong> {r.bac_uu_tien}</div>
+                <div className="col-span-2"><strong>Khu KTX:</strong> {r.khu_ktx_dang_ky}</div>
+              </div>
+
+              {r.ly_do_tu_choi && (
+                <div className="text-[11px] text-red-500 italic">Lý do từ chối: {r.ly_do_tu_choi}</div>
+              )}
+
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                {r.minh_chung_url ? (
+                  <a
+                    href={r.minh_chung_url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-xs text-blue-600 dark:text-blue-400 hover:underline font-bold"
+                  >
+                    📄 Xem minh chứng
+                  </a>
+                ) : (
+                  <span />
+                )}
+
+                <div className="flex gap-2">
+                  {r.trang_thai_duyet === 'CHO_DUYET' ? (
+                    <>
+                      <button
+                        disabled={actionLoading}
+                        onClick={() => onUpdateStatus(r.ma_ho_so, 'DA_DUYET')}
+                        className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold cursor-pointer"
+                      >
+                        Duyệt
+                      </button>
+                      <button
+                        disabled={actionLoading}
+                        onClick={() => onUpdateStatus(r.ma_ho_so, 'TU_CHOI')}
+                        className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg text-xs font-bold cursor-pointer"
+                      >
+                        Từ chối
+                      </button>
+                    </>
+                  ) : r.trang_thai_duyet === 'DA_DUYET' ? (
+                    <button
+                      disabled={actionLoading}
+                      onClick={() => onUpdateStatus(r.ma_ho_so, 'TU_CHOI')}
+                      className="px-3 py-1.5 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-lg text-xs font-bold cursor-pointer"
+                    >
+                      Hủy duyệt
+                    </button>
+                  ) : (
+                    <button
+                      disabled={actionLoading}
+                      onClick={() => onUpdateStatus(r.ma_ho_so, 'DA_DUYET')}
+                      className="px-3 py-1.5 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-lg text-xs font-bold cursor-pointer"
+                    >
+                      Duyệt lại
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+          ))
+        )}
+      </div>
+
+      {/* BẢNG DỮ LIỆU (Desktop) */}
+      <div className="hidden md:block bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-x-auto shadow-sm">
         {loading ? (
           <div className="p-12 text-center text-slate-400 font-medium animate-pulse">
             Đang đồng bộ dữ liệu xét duyệt từ máy chủ Supabase...

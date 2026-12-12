@@ -52,26 +52,60 @@ function GenericOptionSection({
   onDelete,
 }: GenericSectionProps) {
   return (
-    <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
-      <div className="flex justify-between items-center">
+    <div className="bg-white dark:bg-slate-900 p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+      <div className="flex flex-wrap justify-between items-center gap-2">
         <h3 className="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-2">
           <span>{icon}</span> {title} ({items.length})
         </h3>
         <button
           onClick={() => onOpenModal(modalType, null, items.length + 1)}
-          className={`${buttonClass} text-white px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1 shadow-sm cursor-pointer`}
+          className={`${buttonClass} text-white px-3.5 py-2 sm:py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1 shadow-sm cursor-pointer`}
         >
           {buttonLabel}
         </button>
       </div>
 
-      <div className="border border-gray-200 rounded-xl overflow-x-auto">
+      {/* Mobile Cards */}
+      <div className="md:hidden space-y-2.5">
+        {items.map((item, idx) => (
+          <div
+            key={item.id}
+            className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 space-y-2.5"
+          >
+            <div className="flex items-start gap-2.5">
+              <span className="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-mono text-[11px] font-bold shrink-0">
+                #{item.thu_tu || idx + 1}
+              </span>
+              <div className="text-xs font-semibold text-slate-900 dark:text-slate-100 leading-relaxed break-words">
+                {item[labelKey]}
+              </div>
+            </div>
+            <div className="flex justify-end gap-2 pt-1 border-t border-slate-200 dark:border-slate-700">
+              <button
+                onClick={() => onOpenModal(modalType, item, item.thu_tu || idx + 1)}
+                className="px-3 py-1.5 border border-blue-600 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 rounded-lg text-xs font-bold cursor-pointer"
+              >
+                📝 Sửa
+              </button>
+              <button
+                onClick={() => onDelete(tableName, item.id)}
+                className="px-3 py-1.5 border border-red-600 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 rounded-lg text-xs font-bold cursor-pointer"
+              >
+                🗑️ Xóa
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Desktop Table */}
+      <div className="hidden md:block border border-gray-200 dark:border-slate-700 rounded-xl overflow-x-auto">
         <table className="w-full text-left text-xs">
           <thead className="bg-slate-50 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold">
             <tr>
               <th className="p-3 w-16 text-center">STT</th>
               <th className="p-3">{columnHeader}</th>
-              <th className="p-3 text-right w-32">Thao Tác</th>
+              <th className="p-3 text-right w-36">Thao Tác</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -81,16 +115,16 @@ function GenericOptionSection({
                   {item.thu_tu || idx + 1}
                 </td>
                 <td className="p-3 font-semibold text-slate-900 dark:text-slate-100">{item[labelKey]}</td>
-                <td className="p-3 text-right space-x-2">
+                <td className="p-3 text-right space-x-2 whitespace-nowrap">
                   <button
                     onClick={() => onOpenModal(modalType, item, item.thu_tu || idx + 1)}
-                    className="px-2 py-1 border border-blue-600 text-blue-600 hover:bg-blue-50 rounded text-[11px] font-bold cursor-pointer"
+                    className="px-2 py-1 border border-blue-600 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 rounded text-[11px] font-bold cursor-pointer"
                   >
                     📝 Sửa
                   </button>
                   <button
                     onClick={() => onDelete(tableName, item.id)}
-                    className="px-2 py-1 border border-red-600 text-red-600 hover:bg-red-50 rounded text-[11px] font-bold cursor-pointer"
+                    className="px-2 py-1 border border-red-600 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 rounded text-[11px] font-bold cursor-pointer"
                   >
                     🗑️ Xóa
                   </button>
@@ -168,20 +202,48 @@ export default function AdminSettingsTab({
         onDelete={onDeleteGenericOption}
       />
 
-      <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
-        <div className="flex justify-between items-center">
+      <div className="bg-white dark:bg-slate-900 p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div className="flex flex-wrap justify-between items-center gap-2">
           <h3 className="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-2">
             <span>📅</span> Quản lý Lịch Nhập Học Theo Ngày
           </h3>
           <button
             onClick={() => onOpenLichModal(null)}
-            className="bg-amber-600 hover:bg-amber-700 text-white px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1 shadow-sm cursor-pointer"
+            className="bg-amber-600 hover:bg-amber-700 text-white px-3.5 py-2 sm:py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1 shadow-sm cursor-pointer"
           >
             + Thêm Ngày Nhập Học Mới
           </button>
         </div>
 
-        <div className="border border-gray-200 rounded-xl overflow-x-auto">
+        {/* Mobile Cards */}
+        <div className="md:hidden space-y-2.5">
+          {lichNhapHocList.map((item) => (
+            <div
+              key={item.id}
+              className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 space-y-2"
+            >
+              <div className="font-bold text-xs text-amber-700 dark:text-amber-400">{item.tieu_de_ngay}</div>
+              <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">{item.danh_sach_nganh}</p>
+              <div className="flex justify-end gap-2 pt-1.5 border-t border-slate-200 dark:border-slate-700">
+                <button
+                  onClick={() => onOpenLichModal(item)}
+                  className="px-3 py-1.5 border border-blue-600 text-blue-600 dark:text-blue-400 rounded-lg text-xs font-bold cursor-pointer"
+                >
+                  📝 Sửa
+                </button>
+                <button
+                  onClick={() => onDeleteLich(item.id)}
+                  className="px-3 py-1.5 border border-red-600 text-red-600 dark:text-red-400 rounded-lg text-xs font-bold cursor-pointer"
+                >
+                  🗑️ Xóa
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Desktop Table */}
+        <div className="hidden md:block border border-gray-200 dark:border-slate-700 rounded-xl overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead className="bg-slate-50 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold">
               <tr>
@@ -216,20 +278,52 @@ export default function AdminSettingsTab({
         </div>
       </div>
 
-      <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
-        <div className="flex justify-between items-center">
+      <div className="bg-white dark:bg-slate-900 p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div className="flex flex-wrap justify-between items-center gap-2">
           <h3 className="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-2">
             <span>🏢</span> Quản lý Tòa nhà &amp; Cơ sở Ký túc xá
           </h3>
           <button
             onClick={() => onOpenCoSoModal(null)}
-            className="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1 shadow-sm cursor-pointer"
+            className="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 sm:py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1 shadow-sm cursor-pointer"
           >
             + Thêm Cơ Sở
           </button>
         </div>
 
-        <div className="border border-gray-200 dark:border-slate-700 rounded-xl overflow-x-auto">
+        {/* Mobile Cards */}
+        <div className="md:hidden space-y-2.5">
+          {coSoKtxList.map((item) => (
+            <div
+              key={item.id_toa_nha}
+              className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 space-y-2"
+            >
+              <div className="font-bold text-xs text-slate-900 dark:text-white">{item.ten_toa_nha}</div>
+              <div className="flex flex-wrap gap-2 text-xs">
+                <span className="font-bold text-amber-700 dark:text-amber-400">{item.loai_phong}</span>
+                <span className="text-slate-400">•</span>
+                <span className="font-bold text-blue-900 dark:text-blue-400">{item.tong_so_giuong} chỗ</span>
+              </div>
+              <div className="flex justify-end gap-2 pt-1.5 border-t border-slate-200 dark:border-slate-700">
+                <button
+                  onClick={() => onOpenCoSoModal(item)}
+                  className="px-3 py-1.5 border border-blue-600 text-blue-600 dark:text-blue-400 rounded-lg text-xs font-bold cursor-pointer"
+                >
+                  📝 Sửa
+                </button>
+                <button
+                  onClick={() => onDeleteCoSo(item.id_toa_nha)}
+                  className="px-3 py-1.5 border border-red-600 text-red-600 dark:text-red-400 rounded-lg text-xs font-bold cursor-pointer"
+                >
+                  🗑️ Xóa
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Desktop Table */}
+        <div className="hidden md:block border border-gray-200 dark:border-slate-700 rounded-xl overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead className="bg-slate-50 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold">
               <tr>
@@ -266,20 +360,48 @@ export default function AdminSettingsTab({
         </div>
       </div>
 
-      <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
-        <div className="flex justify-between items-center">
+      <div className="bg-white dark:bg-slate-900 p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div className="flex flex-wrap justify-between items-center gap-2">
           <h3 className="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-2">
             <span>💎</span> Quản lý Bậc Ưu Tiên Xét Duyệt
           </h3>
           <button
             onClick={() => onOpenBacModal(null)}
-            className="bg-[#0E1E45] hover:bg-blue-900 text-white px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1 shadow-sm cursor-pointer"
+            className="bg-[#0E1E45] hover:bg-blue-900 text-white px-3.5 py-2 sm:py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1 shadow-sm cursor-pointer"
           >
             + Thêm Bậc Mới
           </button>
         </div>
 
-        <div className="border border-gray-200 dark:border-slate-700 rounded-xl overflow-x-auto">
+        {/* Mobile Cards */}
+        <div className="md:hidden space-y-2.5">
+          {bacUuTienList.map((item) => (
+            <div
+              key={item.id}
+              className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 space-y-2"
+            >
+              <div className="font-bold text-xs text-blue-900 dark:text-blue-400">{item.ten_bac}</div>
+              <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">{item.mo_ta_tieu_chi}</p>
+              <div className="flex justify-end gap-2 pt-1.5 border-t border-slate-200 dark:border-slate-700">
+                <button
+                  onClick={() => onOpenBacModal(item)}
+                  className="px-3 py-1.5 border border-blue-600 text-blue-600 dark:text-blue-400 rounded-lg text-xs font-bold cursor-pointer"
+                >
+                  📝 Sửa
+                </button>
+                <button
+                  onClick={() => onDeleteBac(item.id)}
+                  className="px-3 py-1.5 border border-red-600 text-red-600 dark:text-red-400 rounded-lg text-xs font-bold cursor-pointer"
+                >
+                  🗑️ Xóa
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Desktop Table */}
+        <div className="hidden md:block border border-gray-200 dark:border-slate-700 rounded-xl overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead className="bg-slate-50 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold">
               <tr>
