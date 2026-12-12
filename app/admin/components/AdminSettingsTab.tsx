@@ -1,0 +1,383 @@
+'use client';
+
+import React from 'react';
+import { ModalType, SystemConfigs } from '../types';
+
+interface AdminSettingsTabProps {
+  nganhHocList: any[];
+  hanBhytList: any[];
+  doiTuongBhytList: any[];
+  lichNhapHocList: any[];
+  coSoKtxList: any[];
+  bacUuTienList: any[];
+  systemConfigs: SystemConfigs;
+  actionLoading: boolean;
+  onSystemConfigsChange: (configs: SystemConfigs) => void;
+  onSaveSystemConfigs: (e: React.FormEvent) => void;
+  onOpenGenericModal: (type: 'NGANH' | 'HAN_BHYT' | 'DT_BHYT', item: any | null, defaultOrder: number) => void;
+  onDeleteGenericOption: (tableName: string, id: number) => void;
+  onOpenLichModal: (item: any | null) => void;
+  onDeleteLich: (id: string) => void;
+  onOpenCoSoModal: () => void;
+  onDeleteCoSo: (id: string) => void;
+  onOpenBacModal: () => void;
+  onDeleteBac: (id: string) => void;
+}
+
+interface GenericSectionProps {
+  title: string;
+  icon: string;
+  buttonLabel: string;
+  buttonClass: string;
+  columnHeader: string;
+  items: any[];
+  labelKey: string;
+  tableName: string;
+  modalType: 'NGANH' | 'HAN_BHYT' | 'DT_BHYT';
+  onOpenModal: (type: 'NGANH' | 'HAN_BHYT' | 'DT_BHYT', item: any | null, defaultOrder: number) => void;
+  onDelete: (tableName: string, id: number) => void;
+}
+
+function GenericOptionSection({
+  title,
+  icon,
+  buttonLabel,
+  buttonClass,
+  columnHeader,
+  items,
+  labelKey,
+  tableName,
+  modalType,
+  onOpenModal,
+  onDelete,
+}: GenericSectionProps) {
+  return (
+    <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-4">
+      <div className="flex justify-between items-center">
+        <h3 className="font-bold text-gray-900 text-sm flex items-center gap-2">
+          <span>{icon}</span> {title} ({items.length})
+        </h3>
+        <button
+          onClick={() => onOpenModal(modalType, null, items.length + 1)}
+          className={`${buttonClass} text-white px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1 shadow-sm cursor-pointer`}
+        >
+          {buttonLabel}
+        </button>
+      </div>
+
+      <div className="border border-gray-200 rounded-xl overflow-hidden">
+        <table className="w-full text-left text-xs">
+          <thead className="bg-gray-50 border-b text-gray-600 font-bold">
+            <tr>
+              <th className="p-3 w-16 text-center">STT</th>
+              <th className="p-3">{columnHeader}</th>
+              <th className="p-3 text-right w-32">Thao Tác</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-gray-100">
+            {items.map((item, idx) => (
+              <tr key={item.id} className="hover:bg-gray-50/80">
+                <td className="p-3 text-center font-mono font-bold text-gray-500">
+                  {item.thu_tu || idx + 1}
+                </td>
+                <td className="p-3 font-semibold text-gray-900">{item[labelKey]}</td>
+                <td className="p-3 text-right space-x-2">
+                  <button
+                    onClick={() => onOpenModal(modalType, item, item.thu_tu || idx + 1)}
+                    className="px-2 py-1 border border-blue-600 text-blue-600 hover:bg-blue-50 rounded text-[11px] font-bold cursor-pointer"
+                  >
+                    📝 Sửa
+                  </button>
+                  <button
+                    onClick={() => onDelete(tableName, item.id)}
+                    className="px-2 py-1 border border-red-600 text-red-600 hover:bg-red-50 rounded text-[11px] font-bold cursor-pointer"
+                  >
+                    🗑️ Xóa
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+export default function AdminSettingsTab({
+  nganhHocList,
+  hanBhytList,
+  doiTuongBhytList,
+  lichNhapHocList,
+  coSoKtxList,
+  bacUuTienList,
+  systemConfigs,
+  actionLoading,
+  onSystemConfigsChange,
+  onSaveSystemConfigs,
+  onOpenGenericModal,
+  onDeleteGenericOption,
+  onOpenLichModal,
+  onDeleteLich,
+  onOpenCoSoModal,
+  onDeleteCoSo,
+  onOpenBacModal,
+  onDeleteBac,
+}: AdminSettingsTabProps) {
+  return (
+    <div className="p-4 sm:p-8 space-y-8 bg-gray-50/50">
+      <GenericOptionSection
+        icon="🎓"
+        title="Quản lý Danh mục Ngành Trúng Tuyển"
+        buttonLabel="+ Thêm Ngành Học Mới"
+        buttonClass="bg-blue-700 hover:bg-blue-800"
+        columnHeader="Tên Ngành Học / Chuyên Ngành"
+        items={nganhHocList}
+        labelKey="ten_nganh"
+        tableName="danh_muc_nganh_hoc"
+        modalType="NGANH"
+        onOpenModal={onOpenGenericModal}
+        onDelete={onDeleteGenericOption}
+      />
+
+      <GenericOptionSection
+        icon="📅"
+        title="Quản lý Tùy Chọn Hạn Thẻ BHYT"
+        buttonLabel="+ Thêm Tùy Chọn Hạn Thẻ"
+        buttonClass="bg-emerald-600 hover:bg-emerald-700"
+        columnHeader="Mô Tả Hạn Dùng Thẻ BHYT"
+        items={hanBhytList}
+        labelKey="ten_han"
+        tableName="danh_muc_han_bhyt"
+        modalType="HAN_BHYT"
+        onOpenModal={onOpenGenericModal}
+        onDelete={onDeleteGenericOption}
+      />
+
+      <GenericOptionSection
+        icon="🏥"
+        title="Quản lý Tùy Chọn Đối Tượng Tham Gia BHYT"
+        buttonLabel="+ Thêm Đối Tượng BHYT"
+        buttonClass="bg-purple-600 hover:bg-purple-700"
+        columnHeader="Tên Đối Tượng Kê Khai BHYT"
+        items={doiTuongBhytList}
+        labelKey="ten_doi_tuong"
+        tableName="danh_muc_doi_tuong_bhyt"
+        modalType="DT_BHYT"
+        onOpenModal={onOpenGenericModal}
+        onDelete={onDeleteGenericOption}
+      />
+
+      <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-4">
+        <div className="flex justify-between items-center">
+          <h3 className="font-bold text-gray-900 text-sm flex items-center gap-2">
+            <span>📅</span> Quản lý Lịch Nhập Học Theo Ngày
+          </h3>
+          <button
+            onClick={() => onOpenLichModal(null)}
+            className="bg-amber-600 hover:bg-amber-700 text-white px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1 shadow-sm cursor-pointer"
+          >
+            + Thêm Ngày Nhập Học Mới
+          </button>
+        </div>
+
+        <div className="border border-gray-200 rounded-xl overflow-hidden">
+          <table className="w-full text-left text-xs">
+            <thead className="bg-gray-50 border-b text-gray-600 font-bold">
+              <tr>
+                <th className="p-3.5 w-40">Tiêu Đề / Ngày</th>
+                <th className="p-3.5">Danh Sách Ngành Học Lịch Nhập Học</th>
+                <th className="p-3.5 text-right w-32">Thao Tác</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-100">
+              {lichNhapHocList.map((item) => (
+                <tr key={item.id} className="hover:bg-gray-50/80">
+                  <td className="p-3.5 font-bold text-amber-700">{item.tieu_de_ngay}</td>
+                  <td className="p-3.5 text-gray-700">{item.danh_sach_nganh}</td>
+                  <td className="p-3.5 text-right space-x-2">
+                    <button
+                      onClick={() => onOpenLichModal(item)}
+                      className="px-2.5 py-1 border border-blue-600 text-blue-600 hover:bg-blue-50 rounded text-[11px] font-bold cursor-pointer"
+                    >
+                      📝 Sửa
+                    </button>
+                    <button
+                      onClick={() => onDeleteLich(item.id)}
+                      className="px-2.5 py-1 border border-red-600 text-red-600 hover:bg-red-50 rounded text-[11px] font-bold cursor-pointer"
+                    >
+                      🗑️ Xóa
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-4">
+        <div className="flex justify-between items-center">
+          <h3 className="font-bold text-gray-900 text-sm flex items-center gap-2">
+            <span>🏢</span> Quản lý Tòa nhà &amp; Cơ sở Ký túc xá
+          </h3>
+          <button
+            onClick={onOpenCoSoModal}
+            className="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1 shadow-sm cursor-pointer"
+          >
+            + Thêm Cơ Sở
+          </button>
+        </div>
+
+        <div className="border border-gray-200 rounded-xl overflow-hidden">
+          <table className="w-full text-left text-xs">
+            <thead className="bg-gray-50 border-b text-gray-600 font-bold">
+              <tr>
+                <th className="p-3.5">Tên Cơ Sở KTX</th>
+                <th className="p-3.5">Định Mức Giá</th>
+                <th className="p-3.5">Tổng Số Chỗ</th>
+                <th className="p-3.5 text-right w-24">Thao Tác</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-100">
+              {coSoKtxList.map((item) => (
+                <tr key={item.id_toa_nha} className="hover:bg-gray-50/80">
+                  <td className="p-3.5 font-bold text-gray-900">{item.ten_toa_nha}</td>
+                  <td className="p-3.5 font-bold text-amber-700">{item.loai_phong}</td>
+                  <td className="p-3.5 font-bold text-blue-900">{item.tong_so_giuong} chỗ</td>
+                  <td className="p-3.5 text-right">
+                    <button
+                      onClick={() => onDeleteCoSo(item.id_toa_nha)}
+                      className="px-2.5 py-1 border border-red-600 text-red-600 hover:bg-red-50 rounded text-[11px] font-bold cursor-pointer"
+                    >
+                      🗑️ Xóa
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-4">
+        <div className="flex justify-between items-center">
+          <h3 className="font-bold text-gray-900 text-sm flex items-center gap-2">
+            <span>💎</span> Quản lý Bậc Ưu Tiên Xét Duyệt
+          </h3>
+          <button
+            onClick={onOpenBacModal}
+            className="bg-[#0E1E45] hover:bg-blue-900 text-white px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1 shadow-sm cursor-pointer"
+          >
+            + Thêm Bậc Mới
+          </button>
+        </div>
+
+        <div className="border border-gray-200 rounded-xl overflow-hidden">
+          <table className="w-full text-left text-xs">
+            <thead className="bg-gray-50 border-b text-gray-600 font-bold">
+              <tr>
+                <th className="p-3.5 w-64">Tên Bậc Ưu Tiên</th>
+                <th className="p-3.5">Mô Tả Tiêu Chí Xét Duyệt</th>
+                <th className="p-3.5 text-right w-24">Thao Tác</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-100">
+              {bacUuTienList.map((item) => (
+                <tr key={item.id} className="hover:bg-gray-50/80">
+                  <td className="p-3.5 font-bold text-blue-900">{item.ten_bac}</td>
+                  <td className="p-3.5 text-gray-700">{item.mo_ta_tieu_chi}</td>
+                  <td className="p-3.5 text-right">
+                    <button
+                      onClick={() => onDeleteBac(item.id)}
+                      className="px-2.5 py-1 border border-red-600 text-red-600 hover:bg-red-50 rounded text-[11px] font-bold cursor-pointer"
+                    >
+                      🗑️ Xóa
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-5">
+        <h3 className="font-bold text-gray-900 text-sm flex items-center gap-2">
+          <span>⚙️</span> Cấu hình Năm Học, Trạng Thái Cổng &amp; Hotline
+        </h3>
+
+        <form onSubmit={onSaveSystemConfigs} className="space-y-4 text-xs">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block font-bold text-gray-700 mb-1">Năm học tuyển sinh (NAM_HOC):</label>
+              <input
+                type="text"
+                value={systemConfigs.NAM_HOC}
+                onChange={(e) => onSystemConfigsChange({ ...systemConfigs, NAM_HOC: e.target.value })}
+                className="w-full px-3.5 py-2.5 border rounded-xl font-semibold focus:ring-2 focus:ring-[#0E1E45] focus:outline-none"
+                required
+              />
+            </div>
+
+            <div>
+              <label className="block font-bold text-gray-700 mb-1">Trạng thái Cổng (TRANG_THAI_CONG):</label>
+              <select
+                value={systemConfigs.TRANG_THAI_CONG}
+                onChange={(e) => onSystemConfigsChange({ ...systemConfigs, TRANG_THAI_CONG: e.target.value })}
+                className="w-full px-3.5 py-2.5 border rounded-xl font-semibold focus:ring-2 focus:ring-[#0E1E45] focus:outline-none"
+              >
+                <option value="AUTO">AUTO (Tự động theo đếm ngược)</option>
+                <option value="OPEN">OPEN (Luôn mở cổng)</option>
+                <option value="CLOSED">CLOSED (Khóa cổng)</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block font-bold text-gray-700 mb-1">Thời hạn đếm ngược (DEADLINE_DANG_KY):</label>
+              <input
+                type="text"
+                value={systemConfigs.DEADLINE_DANG_KY}
+                onChange={(e) => onSystemConfigsChange({ ...systemConfigs, DEADLINE_DANG_KY: e.target.value })}
+                className="w-full px-3.5 py-2.5 border rounded-xl font-mono focus:ring-2 focus:ring-[#0E1E45] focus:outline-none"
+                required
+              />
+            </div>
+
+            <div>
+              <label className="block font-bold text-gray-700 mb-1">Lịch tiếp sinh tổng quan (NGAY_TIEP_SINH):</label>
+              <input
+                type="text"
+                value={systemConfigs.NGAY_TIEP_SINH}
+                onChange={(e) => onSystemConfigsChange({ ...systemConfigs, NGAY_TIEP_SINH: e.target.value })}
+                className="w-full px-3.5 py-2.5 border rounded-xl font-semibold focus:ring-2 focus:ring-[#0E1E45] focus:outline-none"
+                required
+              />
+            </div>
+
+            <div className="md:col-span-2">
+              <label className="block font-bold text-gray-700 mb-1">Hotline tư vấn KTX (HOTLINE_KTX):</label>
+              <input
+                type="text"
+                value={systemConfigs.HOTLINE_KTX}
+                onChange={(e) => onSystemConfigsChange({ ...systemConfigs, HOTLINE_KTX: e.target.value })}
+                className="w-full px-3.5 py-2.5 border rounded-xl font-semibold focus:ring-2 focus:ring-[#0E1E45] focus:outline-none"
+                required
+              />
+            </div>
+          </div>
+
+          <div className="pt-2">
+            <button
+              type="submit"
+              disabled={actionLoading}
+              className="px-6 py-2.5 bg-[#0E1E45] hover:bg-blue-900 text-white font-bold rounded-xl shadow transition disabled:opacity-50 flex items-center gap-1.5 cursor-pointer"
+            >
+              <span>💾</span> {actionLoading ? 'Đang lưu...' : 'Lưu thay đổi hệ thống'}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
