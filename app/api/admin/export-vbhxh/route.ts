@@ -224,6 +224,7 @@ export async function POST(req: NextRequest) {
     };
     for (let c = 1; c <= 63; c++) {
       wsHoSo.getColumn(c).width = hoSoWidths[c] || 15;
+      wsHoSo.getColumn(c).numFmt = '@';
     }
 
     // =========================================================================
@@ -306,6 +307,7 @@ export async function POST(req: NextRequest) {
 
     [14, 24, 15, 14, 16, 18, 18, 14, 14, 15, 15, 22, 16].forEach((w, i) => {
       wsTv.getColumn(i + 1).width = w;
+      wsTv.getColumn(i + 1).numFmt = '@';
     });
 
     // =========================================================================
