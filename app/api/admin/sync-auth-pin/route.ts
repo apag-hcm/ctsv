@@ -1,6 +1,43 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 
+async function findAuthUserIdByEmail(adminClient: any, email: string): Promise<string | null> {
+  // 1. Ưu tiên RPC tra cứu trực tiếp theo email (không quét toàn bộ auth.users)
+  const { data: rpcId, error: rpcErr } = await adminClient.rpc('get_auth_user_id_by_email', {
+    p_email: email,
+  });
+  if (!rpcErr && rpcId) {
+    return String(rpcId);
+  }
+
+  // 2. Fallback: đối chiếu admin_id (nếu admin_id trùng auth.users.id)
+  const { data: adminRow } = await adminClient
+    .from('admin_users')
+    .select('admin_id')
+    .ilike('email', email)
+    .maybeSingle();
+
+  if (adminRow?.admin_id) {
+    const { data: byIdData, error: byIdErr } = await adminClient.auth.admin.getUserById(
+      adminRow.admin_id
+    );
+    if (!byIdErr && byIdData?.user?.id && (byIdData.user.email || '').toLowerCase() === email) {
+      return byIdData.user.id;
+    }
+  }
+
+  // 3. Fallback cuối: listUsers theo trang nhỏ
+  const { data: listData, error: listErr } = await adminClient.auth.admin.listUsers({
+    page: 1,
+    perPage: 100,
+  });
+  if (listErr) {
+    throw listErr;
+  }
+  const found = listData.users.find((u: any) => (u.email || '').toLowerCase() === email);
+  return found?.id || null;
+}
+
 export async function POST(req: NextRequest) {
   try {
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -29,7 +66,6 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Thiếu token xác thực.' }, { status: 401 });
     }
 
-    // Xác thực người gọi là SUPER_ADMIN đang hoạt động
     const callerClient = createClient(supabaseUrl, anonKey, {
       global: { headers: { Authorization: `Bearer ${token}` } },
     });
@@ -49,11 +85,10 @@ export async function POST(req: NextRequest) {
     const { data: callerProfile } = await adminClient
       .from('admin_users')
       .select('role_khoa, is_active, is_deleted')
-      .eq('email', callerUser.email.toLowerCase())
-      .eq('is_deleted', false)
+      .ilike('email', callerUser.email.trim())
       .maybeSingle();
 
-    if (!callerProfile || !callerProfile.is_active || callerProfile.role_khoa !== 'SUPER_ADMIN') {
+    if (!callerProfile || !callerProfile.is_active || callerProfile.is_deleted || callerProfile.role_khoa !== 'SUPER_ADMIN') {
       return NextResponse.json({ error: 'Chỉ SUPER_ADMIN mới có quyền đồng bộ mã PIN.' }, { status: 403 });
     }
 
@@ -70,39 +105,44 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Mã PIN phải gồm 6 đến 8 chữ số.' }, { status: 400 });
     }
 
-    // Tìm user trong Supabase Auth theo email
-    const { data: listData, error: listErr } = await adminClient.auth.admin.listUsers({
-      page: 1,
-      perPage: 1000,
-    });
-    if (listErr) throw listErr;
-
-    const existingAuthUser = listData.users.find(
-      (u) => (u.email || '').toLowerCase() === email
-    );
-
     if (action === 'SET_PIN') {
-      if (existingAuthUser) {
-        const { error: updErr } = await adminClient.auth.admin.updateUserById(existingAuthUser.id, {
-          password: pinCode,
-          email_confirm: true,
-        });
-        if (updErr) throw updErr;
-      } else {
-        const { error: crtErr } = await adminClient.auth.admin.createUser({
-          email,
-          password: pinCode,
-          email_confirm: true,
-        });
-        if (crtErr) throw crtErr;
+      // Thử tạo user mới trực tiếp trước (tránh lỗi listUsers khi auth.users có dữ liệu cũ)
+      const { error: createErr } = await adminClient.auth.admin.createUser({
+        email,
+        password: pinCode,
+        email_confirm: true,
+      });
+
+      if (!createErr) {
+        return NextResponse.json({ synced: true });
       }
+
+      const msg = (createErr.message || '').toLowerCase();
+      const isAlreadyExists =
+        msg.includes('already') || msg.includes('registered') || msg.includes('exists');
+      if (!isAlreadyExists) {
+        throw createErr;
+      }
+
+      const existingId = await findAuthUserIdByEmail(adminClient, email);
+      if (!existingId) {
+        throw new Error('Không tìm thấy UID tài khoản trong Supabase Auth để cập nhật PIN.');
+      }
+
+      const { error: updErr } = await adminClient.auth.admin.updateUserById(existingId, {
+        password: pinCode,
+        email_confirm: true,
+      });
+      if (updErr) throw updErr;
+
       return NextResponse.json({ synced: true });
     }
 
     if (action === 'CLEAR_PIN') {
-      if (existingAuthUser) {
+      const existingId = await findAuthUserIdByEmail(adminClient, email);
+      if (existingId) {
         const randomPassword = `${crypto.randomUUID()}-${Date.now()}`;
-        const { error: updErr } = await adminClient.auth.admin.updateUserById(existingAuthUser.id, {
+        const { error: updErr } = await adminClient.auth.admin.updateUserById(existingId, {
           password: randomPassword,
         });
         if (updErr) throw updErr;
